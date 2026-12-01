@@ -64,6 +64,53 @@ Sperre bis 27.10.). Seitdem:
 - Die Regel oben gilt unverändert: kein Lauf ins Postfach oder in die Freigabe ohne
   Josefs ausdrückliches Wort.
 
+## ⚠ TikTok läuft über die SANDBOX-App — neue Konten nur so anbinden (Stand 01.12.2026)
+
+Die ganze Automatik hängt an der **Sandbox** der TikTok-App „WELLapps Social" (im Portal: „WELLapps
+Sandbox"), nicht an der Produktion. Die Produktion ist abgelehnt (29.10.2026, „personal use or internal
+company use are not eligible") und wird nicht neu eingereicht — siehe oben.
+
+| | Wert |
+|---|---|
+| Client Key der Sandbox | `sbawfim8jjhnn7axno` — **das Präfix `sb` gehört dazu** |
+| Client Key der Produktion | `awdh8o2gg5ub9hug` — für die Anmeldung neuer Konten **unbrauchbar** (TikTok zeigt nur „client_key") |
+| Redirect-URI | `https://anigosha.vercel.app/tiktok-fertig` |
+| Rechte (scope) | `user.info.basic,video.publish,video.upload` |
+
+Client Keys sind keine Geheimnisse (sie stehen in jeder Anmelde-Adresse). Das **Client Secret** gehört
+weiterhin nie in dieses Repo, in ein Protokoll oder in den Chat.
+
+**Ein neues TikTok-Konto anbinden — drei Schritte, in dieser Reihenfolge:**
+
+1. **Konto als Testnutzer eintragen** (macht Josef): developers.tiktok.com → App „WELLapps Social" →
+   Umschalter auf **Sandbox** → *Sandbox settings* → *Target users* → *Add account* → TikTok-Benutzername.
+   Es kann bis zu einer Stunde dauern, bis das greift. **Ohne diesen Schritt scheitert die Anmeldung mit
+   derselben nichtssagenden Meldung wie bei einem falschen Key.**
+2. **Anmelde-Adresse öffnen** — in einem privaten Fenster, angemeldet als genau dieses Konto:
+   `https://www.tiktok.com/v2/auth/authorize/?client_key=sbawfim8jjhnn7axno&scope=user.info.basic%2Cvideo.publish%2Cvideo.upload&response_type=code&redirect_uri=https%3A%2F%2Fanigosha.vercel.app%2Ftiktok-fertig&state=<beliebig>`
+   Die Landeseite zeigt danach den Code.
+3. **Code tauschen:** Workflow „TikTok-Zugang holen" (`tiktok-zugang.yml`) mit `app`, `schritt=tausch`,
+   `client_key`, `code`. Er schreibt `TIKTOK_REFRESH_TOKEN_<APP>` direkt ins Secret. Neue Konten brauchen
+   zuerst einen Eintrag in der `options`-Liste des Workflows.
+
+**Testnutzer der Sandbox (Stand 01.12.2026):** anigosha_app, mahjong_royale1, wellbooked.at,
+fullrep_training, swaply.habit.exchange, watten_schnapsen.
+
+**Watten & Schnapsen** (Repo `doppeldeutsch`): `TIKTOK_REFRESH_TOKEN_WATTEN` ist gesetzt, mehr noch
+nicht — es fehlen der Eintrag `watten` in `tools/social/apps.json`, der Bildgenerator im App-Repo und die
+Facebook-Seite (legt Josef an; Instagram vorerst nicht).
+
+**Was beim Anbinden von Watten drei Anläufe gekostet hat** (damit es beim nächsten Konto einer ist):
+- Der Key wurde per Suchmuster aus einem alten Protokoll gezogen — das Muster schnitt das `sb` ab.
+- Danach kam der Produktions-Key zum Einsatz (aus einem Bildschirmfoto abgelesen). Er sieht richtig aus und
+  führt zur selben Fehlermeldung.
+- Das Konto stand noch nicht unter *Target users*.
+
+Daraus: **Keys und Codes immer als Text geben lassen, nie aus Bildern oder alten Protokollen ablesen** — und
+bei „client_key" zuerst diese Tabelle und die Testnutzer-Liste prüfen, nicht den Workflow.
+Ein „Unternehmenskonto" braucht es dafür nicht; ein gewöhnliches TikTok-Konto reicht (die Umstellung, nach
+der man suchen würde, gibt es in der App so nicht mehr).
+
 ## In einem Satz
 
 Die Automatik erzeugt jeden Morgen für alle fünf Apps (Anigosha, Mahjong Royale,
@@ -175,7 +222,7 @@ Herkunft, ausführlich in `tools/social/veroeffentlichen/README.md`, Teil D:
 | Secret | Anzahl | woher |
 |---|---|---|
 | `FB_SEITEN_TOKEN_<APP>` | 5 | Graph API Explorer → Token → **verlängern** → `GET /<Seiten-ID>?fields=access_token`. ⚠ Die Prozedur ist schon zweimal gestorben — immer verlängern, auch wenn „in zwei Monaten" dasteht. Ein neuer Nutzer-Token tötet die vorherigen Seiten-Token: **erst alle fünf hier eintragen, dann die alten in anigosha nicht mehr anfassen.** Solange beide Repos laufen sollen, brauchen beide dieselben Werte — oder man trägt sie hier ein und schaltet gleich um |
-| `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET` | 2 | TikTok-App WELLapps Social → nach der Freigabe die **Produktions**-Werte (Sandbox-Key hat Präfix `sbaw…`) |
+| `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET` | 2 | TikTok-App WELLapps Social → die **Sandbox**-Werte (Key mit Präfix `sb…`). ⚠ Hier stand „nach der Freigabe die Produktions-Werte" — die Freigabe kam nicht, siehe Abschnitt „TikTok läuft über die SANDBOX-App" oben |
 | `TIKTOK_REFRESH_TOKEN_<APP>` | 5 | Workflow „TikTok-Zugang holen" **in diesem Repo**, je Konto einmal, je Konto ein frisches privates Browserfenster. ⚠ Die Redirect-URI ist weiter `https://anigosha.vercel.app/tiktok-fertig` — die Landeseite liegt in anigosha und ist bei TikTok so eingetragen; das bleibt so |
 | `BLOB_TOKEN` | 1 | Vercel → Storage → `social-bilder` → `.env.local`. Derselbe Store wie bisher, derselbe Wert — nur neu eintragen |
 | `REPOS_TOKEN` | 1 | siehe Schritt 3 |
