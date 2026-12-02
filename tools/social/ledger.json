@@ -2582,6 +2582,78 @@
       "schluessel": "film-alkohol-ki",
       "inhalt": "seed40363",
       "sprache": "de"
+    },
+    {
+      "app": "anigosha",
+      "datum": "2026-12-02",
+      "winkel": "richtig-falsch",
+      "medium": "reel",
+      "schluessel": "richtig-falsch",
+      "inhalt": "seed67618",
+      "sprache": "de"
+    },
+    {
+      "app": "anigosha",
+      "datum": "2026-12-02",
+      "winkel": "schwierigkeitsleiter",
+      "medium": "bild",
+      "schluessel": "kategorie",
+      "inhalt": "seed21431",
+      "sprache": "de"
+    },
+    {
+      "app": "mahjong",
+      "datum": "2026-12-02",
+      "winkel": "clear",
+      "medium": "reel",
+      "schluessel": "level",
+      "inhalt": "seed37617",
+      "sprache": "en"
+    },
+    {
+      "app": "mahjong",
+      "datum": "2026-12-02",
+      "winkel": "paar-standbild",
+      "medium": "bild",
+      "schluessel": "level",
+      "inhalt": "seed99179",
+      "sprache": "en"
+    },
+    {
+      "app": "fullrep",
+      "datum": "2026-12-02",
+      "winkel": "uebung-bewegt",
+      "medium": "reel",
+      "schluessel": "uebung-bewegt",
+      "inhalt": "seed9879",
+      "sprache": "de"
+    },
+    {
+      "app": "fullrep",
+      "datum": "2026-12-02",
+      "winkel": "uebung-schritte",
+      "medium": "bild",
+      "schluessel": "uebung-schritte",
+      "inhalt": "seed71568",
+      "sprache": "de"
+    },
+    {
+      "app": "swaply",
+      "datum": "2026-12-02",
+      "winkel": "notfall-loop",
+      "medium": "reel",
+      "schluessel": "kategorie",
+      "inhalt": "seed32719",
+      "sprache": "de"
+    },
+    {
+      "app": "swaply",
+      "datum": "2026-12-02",
+      "winkel": "regel",
+      "medium": "bild",
+      "schluessel": "regel",
+      "inhalt": "seed73446",
+      "sprache": "de"
     }
   ]
 }
