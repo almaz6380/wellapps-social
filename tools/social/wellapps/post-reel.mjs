@@ -12,6 +12,8 @@
 //   spiel-clip    ECHTE Spielszenen: ein Spiel wird live gespielt und in drei
 //                 Schnitten aufgenommen, darunter eine eigene Melodie (~12 s,
 //                 MIT Ton) — eigener Generator, siehe spiel-clip.mjs
+//   spiel-mix     Werbespot: Szenen aus allen Spielen im Takt eines Drops,
+//                 „1 Seite. Jede Menge Spiele.“ (~18 s, MIT Ton) — spiel-mix.mjs
 //
 // ⚠ Stumm (`-an`). Fremde Musik hat in einem kommerziellen Beitrag nichts zu
 // suchen (dieselbe Regel wie bei Mahjong). Ton legt Josef, wenn er will, in der
@@ -40,6 +42,11 @@ const { format, seed, out, name, spielId } = argumente();
 // Der Tageslauf ruft fuer jedes Reel dieses Skript (motoren.mjs), deshalb hier.
 if (format === 'spiel-clip') {
   await import('./spiel-clip.mjs');
+  process.exit(0);
+}
+// `spiel-mix`: der Werbespot aus Szenen ALLER Spiele, im Takt geschnitten.
+if (format === 'spiel-mix') {
+  await import('./spiel-mix.mjs');
   process.exit(0);
 }
 const DOMAIN = SEITE.replace(/^https?:\/\//, '');

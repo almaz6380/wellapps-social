@@ -82,6 +82,15 @@
       "haken": "Echte Spielszenen: ein Spiel wird live auf g<id>.wellapps.app gespielt und in drei schnellen Schnitten aufgenommen, Titel oben, Endkarte mit wellapps.app — MIT eigener, im Code erzeugter Melodie (~12 s, Tonquelle synth). Der Seed waehlt das Spiel (ohne Anigosha); laedt eines nicht, nimmt der Generator das naechste",
       "schluessel": "spiel",
       "sprachen": ["de"]
+    },
+    {
+      "id": "spiel-mix",
+      "medium": "reel",
+      "format": "spiel-mix",
+      "status": "vorhanden",
+      "haken": "Werbespot: echte Szenen aus allen Clip-Spielen (ohne Anigosha), geschnitten im Takt eines Festival-Drops aus musik/wellapps/ — Hook „1 Seite. Jede Menge Spiele.“, je Schnitt der Spielname, dann Kostenlos / Ohne Download / Handy & PC, Kachelwand mit allen Symbolen, Endkarte „Jetzt spielen!“ + wellapps.app (~18 s, Tonquelle eigen). Keine Spielezahl im Bild",
+      "schluessel": "plattform",
+      "sprachen": ["de"]
     }
   ]
 }

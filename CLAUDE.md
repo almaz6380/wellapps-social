@@ -163,6 +163,15 @@ entwickelt auf einem Feature-Zweig). Josef hat die Aufnahme freigegeben.
   Generator das nächste. Einführungen werden per localStorage übersprungen (Schlüssel aus dem Spiel-Quelltext);
   ändert sich ein Spiel, zuerst `spielzuege.mjs` prüfen. Hinter einem Proxy (Arbeitsumgebung) nutzt der Browser
   `HTTPS_PROXY`. Vorschau: `post-reel.mjs --format spiel-clip --spiel 6 --out /tmp/x` (~30–60 s je Video).
+- **Reel `spiel-mix` (seit 07.12.2026, Werbespot, MIT Ton):** `spiel-mix.mjs` (über `post-reel.mjs`). Nimmt von
+  jedem Clip-Spiel (2, 3, 4, 5, 6, 7, 9; nie 8) nur den ERSTEN Schnitt aus `spielzuege.mjs` auf; gescheiterte
+  Spiele fehlen einfach, unter 4 bricht es ab. Musik: ein `drop-*`-Stück aus `musik/wellapps/` (Seed wählt).
+  Der Generator sucht selbst den Drop (stärkster Lautheitssprung), Tempo und Phase aus dem Kick (Tiefpass
+  150 Hz, Kammfilter 100–160 bpm). Die Schnitte liegen auf den Schlägen (4 Schläge ≈ 1,8 s), randlos 9:16 mit
+  Zoom-Stoß. Ablauf: Hook „1 Seite. Jede Menge Spiele.“ → je Schnitt Spielname, Etappen „Kostenlos“ /
+  „Ohne Download“ / „Handy & PC“ → Kachelwand „Alles auf einer Seite.“ mit allen Symbolen aus `spiele.json` →
+  Endkarte „Jetzt spielen!“ + wellapps.app. ~18 s, −14 LUFS, `Tonquelle: eigen`. **Keine Spielezahl im Bild**
+  (8 online, 7 im Spot). Vorschau: `post-reel.mjs --format spiel-mix --seed 2 --out /tmp/x` (~1,5 min).
 - **Vorschau lokal:** `node tools/social/wellapps/post-bild.mjs --format spiel-des-tages --spiel 7 --out /tmp/x`
   bzw. `post-reel.mjs --format spiel-reel`. Echter Lauf nur auf Josefs Wort: „Social-Tageslauf“ mit
   `apps: wellapps`, erst `modus: trocken`.
