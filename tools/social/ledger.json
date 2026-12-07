@@ -2663,6 +2663,24 @@
       "schluessel": "kategorie-paar",
       "inhalt": "seed17753",
       "sprache": "de"
+    },
+    {
+      "app": "wellapps",
+      "datum": "2026-12-07",
+      "winkel": "spiele-schau",
+      "medium": "reel",
+      "schluessel": "plattform",
+      "inhalt": "seed53918",
+      "sprache": "de"
+    },
+    {
+      "app": "wellapps",
+      "datum": "2026-12-07",
+      "winkel": "handy-pc",
+      "medium": "bild",
+      "schluessel": "spiel",
+      "inhalt": "seed54992",
+      "sprache": "de"
     }
   ]
 }
