@@ -69,9 +69,9 @@ Diashow stumm — das ist der bisherige Zustand, kein Fehler.
 
 ## WELLapps (07.12.2026)
 
-`musik/wellapps/` — sechs Stücke von kie.ai/Suno V5 (instrumental), drei Richtungen
-(„spiel“ energetisch, „groove“ funky, „arcade“ Synth-Arpeggien), erzeugt mit
-`musik-erzeugen.mjs --app wellapps|wellapps2|wellapps3` auf Josefs Wunsch nach
-„besserem und coolerem Sound“. `stuecke.json` nennt je Stück die Startsekunde des
+`musik/wellapps/` — vier Stücke von kie.ai/Suno V5 (instrumental): 808/Hip-Hop
+(`--app probe808`) und Festival-Drop (`--app probedrop`). Josef hat sie aus sechs Proben
+gewählt; die erste Runde (`wellapps|wellapps2|wellapps3`: energetisch/groove/arcade) fand
+er „alle nicht gut“ — nicht wieder nehmen. `stuecke.json` nennt je Stück die Startsekunde des
 lautesten Abschnitts; `wellapps/spiel-clip.mjs` wählt per Seed eines und fällt nur
 ohne Dateien auf die Synth-Melodie zurück. Tonquelle im Beiblatt: `eigen`.

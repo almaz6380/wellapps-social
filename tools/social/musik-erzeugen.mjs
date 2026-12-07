@@ -68,6 +68,30 @@ const STILE = {
     stil: ['retro arcade lead synth', 'fast arpeggios', 'driving electronic drums', 'heavy sub bass drop',
       'exciting', 'high energy', 'starts immediately', 'instrumental'].join(', '),
   },
+  probe808: {
+    titel: 'WELLapps 808',
+    stil: ['hard hitting 808 bass', 'crisp hi-hat rolls', 'dark catchy synth melody', 'confident', 'viral short-video energy', 'starts immediately', 'instrumental'].join(', '),
+  },
+  probecowbell: {
+    titel: 'WELLapps Drift',
+    stil: ['cowbell melody', 'distorted 808 bass', 'aggressive drums', 'night drive energy', 'starts immediately', 'instrumental'].join(', '),
+  },
+  probedrop: {
+    titel: 'WELLapps Drop',
+    stil: ['huge synth drop', 'sidechained chords', 'euphoric build-up', 'festival energy', 'starts with the drop', 'instrumental'].join(', '),
+  },
+  probechill: {
+    titel: 'WELLapps Chill',
+    stil: ['dusty vinyl drums', 'mellow electric piano', 'warm bass', 'relaxed', 'cozy', 'instrumental'].join(', '),
+  },
+  probeepic: {
+    titel: 'WELLapps Epic',
+    stil: ['big orchestral hits', 'taiko drums', 'heroic brass', 'epic trailer energy', 'starts immediately', 'instrumental'].join(', '),
+  },
+  probehappy: {
+    titel: 'WELLapps Happy',
+    stil: ['whistling melody', 'ukulele', 'hand claps', 'cheerful', 'sunny', 'bouncy', 'instrumental'].join(', '),
+  },
   swaply: {
     // ⚠ Swaply begleitet Menschen beim Ablegen einer Gewohnheit. Ein
     // antreibender Teppich waere hier falsch: Der Ton soll tragen, nicht

@@ -1,11 +1,25 @@
 {
-  "_hinweis": "Erzeugt am 07.12.2026 mit tools/social/musik-erzeugen.mjs (kie.ai/Suno V5, instrumental) auf Josefs Wunsch 'besseren und cooleren Sound'. Nicht reproduzierbar - deshalb liegen die Dateien hier. 'start' = Sekunde, ab der der lauteste 13-s-Abschnitt beginnt (automatisch gemessen). spiel-clip.mjs waehlt per Seed ein Stueck.",
+  "_hinweis": "Erzeugt am 07.12.2026 mit tools/social/musik-erzeugen.mjs (kie.ai/Suno V5, instrumental). Josef hat aus sechs Stilen 1 (808/Hip-Hop) und 3 (Festival-Drop) gewaehlt; die erste Runde (energetisch/groove/arcade) fand er alle nicht gut. Nicht reproduzierbar - deshalb liegen die Dateien hier. start = Sekunde, ab der der lauteste 13-s-Abschnitt beginnt (gemessen). spiel-clip.mjs waehlt per Seed ein Stueck.",
   "stuecke": [
-    { "datei": "spiel-1.mp3", "start": 16.5, "stil": "energetisch, Synth-Bass, eingaengige Lead" },
-    { "datei": "spiel-2.mp3", "start": 15.5, "stil": "energetisch, Synth-Bass, eingaengige Lead" },
-    { "datei": "groove-3.mp3", "start": 61.5, "stil": "funky Bass, Blaeser, Feel-good" },
-    { "datei": "groove-4.mp3", "start": 50.5, "stil": "funky Bass, Blaeser, Feel-good" },
-    { "datei": "arcade-5.mp3", "start": 116, "stil": "Arcade-Synth, schnelle Arpeggien, Bass-Drop" },
-    { "datei": "arcade-6.mp3", "start": 98.5, "stil": "Arcade-Synth, schnelle Arpeggien, Bass-Drop" }
+    {
+      "datei": "hiphop-1.mp3",
+      "start": 25,
+      "stil": "808-Bass, Hi-Hat-Rolls, dunkle Synth-Melodie"
+    },
+    {
+      "datei": "drop-1.mp3",
+      "start": 170,
+      "stil": "Festival-Drop, Sidechain-Akkorde, euphorisch"
+    },
+    {
+      "datei": "hiphop-2.mp3",
+      "start": 22.5,
+      "stil": "808-Bass, Hi-Hat-Rolls, dunkle Synth-Melodie"
+    },
+    {
+      "datei": "drop-2.mp3",
+      "start": 163.5,
+      "stil": "Festival-Drop, Sidechain-Akkorde, euphorisch"
+    }
   ]
 }
