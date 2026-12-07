@@ -37,6 +37,14 @@ on:
   # Der Tageslauf laeuft nur noch VON HAND (workflow_dispatch) und nur auf
   # Josefs ausdrueckliches Wort im Chat. Nicht wieder einschalten, auch nicht
   # ueber SOCIAL_ZEITPLAN, ohne dass er es verlangt.
+  #
+  # ✅ WIEDER AN, aber NUR fuer WELLapps (Josef, 07.12.2026: „danach taeglich
+  # automatisch laufen lassen"). 05:23 UTC = 06:23 Wien im Winter. Ein geplanter
+  # Lauf nimmt nur die Apps aus der Variable SOCIAL_ZEITPLAN_APPS, ohne sie
+  # nur `wellapps`. Ausschalten: Variable SOCIAL_ZEITPLAN auf `aus` setzen.
+  # Die anderen Apps laufen weiter nur von Hand.
+  schedule:
+    - cron: '23 5 * * *'
   workflow_dispatch:
     inputs:
       apps:
@@ -125,7 +133,8 @@ jobs:
         id: s
         env:
           GEPLANT: ${{ github.event_name == 'schedule' }}
-          ZEITPLAN: ${{ vars.SOCIAL_ZEITPLAN }}
+          # Ohne Variable gilt `an` (seit 07.12.2026); `aus` schaltet ab.
+          ZEITPLAN: ${{ vars.SOCIAL_ZEITPLAN || 'an' }}
         # ⚠ KEINE deutschen Anfuehrungszeichen in diesem Skript.
         #
         # Hier stand `auf „an".` — die oeffnende Klammer ist U+201E (fuer bash
@@ -185,6 +194,7 @@ jobs:
           E_VARIANTE: ${{ inputs.variante }}
           E_WINKEL: ${{ inputs.winkel }}
           E_ANZAHL: ${{ inputs.anzahl }}
+          Z_APPS: ${{ vars.SOCIAL_ZEITPLAN_APPS }}
           GEPLANT: ${{ github.event_name == 'schedule' }}
         run: |
           set -e
@@ -205,7 +215,8 @@ jobs:
             # Zeile ist deshalb weg, und lauf.mjs faerbt den Lauf rot, falls
             # noch einmal einer fehlt. Ein Notbehelf haette genau das wieder
             # verdeckt — deshalb nie wieder einen, ohne ein Datum daran.
-            APPS="alle"; MODUS="echt"; KANAELE=""
+            # ⚠ Seit 07.12.2026 nur WELLapps (Josef). Nicht `alle`.
+            APPS="${Z_APPS:-wellapps}"; MODUS="echt"; KANAELE=""
             ZWEIGE=""
             VARIANTE=""
             # ⚠ Auch kein bestellter Winkel: Ein Zeitplan bestellt nichts, er

@@ -2,6 +2,11 @@
 
 ## ⚠⚠ Seit 28.09.2026: NICHTS mehr automatisch
 
+> ✅ **Ausnahme seit 07.12.2026: WELLapps läuft täglich automatisch** (Josef: „danach täglich
+> automatisch laufen lassen“). Zeitplan im Tageslauf 05:23 UTC, nur `wellapps` (Variable
+> `SOCIAL_ZEITPLAN_APPS` kann das ändern, `SOCIAL_ZEITPLAN=aus` schaltet ab). Alle anderen Apps
+> weiter nur von Hand und nur auf sein Wort.
+
 Josef: „Ok dann will ich dass du künftig nichts automatisch ins postfach oder in die
 entwürfeapp postest." Deshalb gilt:
 
