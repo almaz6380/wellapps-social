@@ -357,4 +357,6 @@ export const ZUEGE = {
 };
 
 /** Reihenfolge, in der der Seed die Spiele durchgeht (ohne 8 Anigosha). */
-export const CLIP_SPIELE = Object.keys(ZUEGE).map(Number);
+// ⚠ Ohne Mountain Ride (7): Das 3D-Spiel ruckelt in der Aufnahme ohne Grafikchip
+// sichtbar (Josef, 07.12.2026: „buggt ein bisschen, sieht nicht flüssig aus").
+export const CLIP_SPIELE = Object.keys(ZUEGE).map(Number).filter((id) => id !== 7);

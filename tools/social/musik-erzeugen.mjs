@@ -92,6 +92,18 @@ const STILE = {
     titel: 'WELLapps Happy',
     stil: ['whistling melody', 'ukulele', 'hand claps', 'cheerful', 'sunny', 'bouncy', 'instrumental'].join(', '),
   },
+  spotgroove: {
+    titel: 'WELLapps Spot Groove',
+    stil: ['smooth confident beat', 'warm deep bass', 'catchy plucked synth melody', 'modern', 'cool', 'not too intense', 'steady groove', 'instrumental'].join(', '),
+  },
+  spothouse: {
+    titel: 'WELLapps Spot House',
+    stil: ['light four-on-the-floor beat', 'warm chords', 'subtle bass', 'uplifting but relaxed', 'clean modern sound', 'instrumental'].join(', '),
+  },
+  spotfunk: {
+    titel: 'WELLapps Spot Funk',
+    stil: ['laid-back guitar riff', 'tight drums', 'groovy bass', 'feel-good', 'cool', 'relaxed energy', 'instrumental'].join(', '),
+  },
   swaply: {
     // ⚠ Swaply begleitet Menschen beim Ablegen einer Gewohnheit. Ein
     // antreibender Teppich waere hier falsch: Der Ton soll tragen, nicht
