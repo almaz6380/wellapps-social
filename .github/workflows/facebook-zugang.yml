@@ -1,0 +1,35 @@
+name: Facebook-Zugang erneuern
+
+# Josef traegt EINEN verlaengerten Nutzer-Token als Secret FB_NUTZER_TOKEN ein
+# (Graph API Explorer -> Token erzeugen -> im Access Token Debugger verlaengern).
+# Dieser Workflow leitet daraus die Seiten-Token ALLER Apps ab und schreibt sie
+# in FB_SEITEN_TOKEN_<APP>. Ein neuer Nutzer-Token macht die alten Seiten-Token
+# ungueltig — deshalb immer alle auf einmal. Kein Token erscheint im Protokoll.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  erneuern:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Seiten-Token ableiten
+        env:
+          FB_NUTZER_TOKEN: ${{ secrets.FB_NUTZER_TOKEN }}
+          ZIEL: ${{ runner.temp }}/seiten
+        run: node tools/social/facebook-zugang.mjs
+      - name: In die Secrets schreiben
+        env:
+          GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+        run: |
+          set -e
+          for f in "${{ runner.temp }}"/seiten/*; do
+            NAME="FB_SEITEN_TOKEN_$(basename "$f")"
+            gh secret set "$NAME" --repo "${{ github.repository }}" < "$f"
+            echo "✓ $NAME gesetzt"
+          done
+          rm -rf "${{ runner.temp }}/seiten"
