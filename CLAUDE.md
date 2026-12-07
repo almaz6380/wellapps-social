@@ -131,7 +131,7 @@ entwickelt auf einem Feature-Zweig). Josef hat die Aufnahme freigegeben.
   Screenshot 0 zeigen Anime-Figuren → gesperrt, nur Symbol + Screenshots 1, 2.
 - **Winkel** (`ideen/wellapps.json`): Karten `spiel-des-tages`, `spiel-einblick`, `ohne-download`,
   `handy-pc`, `kategorien`, `entwickler` (70 % der Werbeeinnahmen — steht so auf wellapps.app);
-  Reels `spiel-reel`, `spiele-schau` (stumm), `spiel-clip` (mit eigener Melodie). Deutsch, Link `Hier spielen: wellapps.app/spiel/<id>`.
+  Reels `spiel-reel`, `spiele-schau` (stumm), `spiel-clip` und `spiel-mix` (mit Musik). Deutsch, Link `Hier spielen: wellapps.app/spiel/<id>`.
   `stores` beide `false` → Store-Satz „Im Browser spielen“, und die Leitplanke verwirft jede Nennung
   von App Store/Google Play/Android/iOS.
 - **Noch KEIN Kanal** (`kanaele: []`). Folgen: `posten.mjs` und `zugaenge-pruefen.mjs` überspringen
@@ -157,8 +157,9 @@ entwickelt auf einem Feature-Zweig). Josef hat die Aufnahme freigegeben.
   Quiz mit der richtigen Antwort aus `/data/de/quiz.json`, Watten-Karten, LoonPop-Gebläse, Mountain Ride und
   Worm Attack per Pfeiltasten), `aufnahme.mjs` nimmt per CDP-Screencast drei Schnitte à ~3,3 s auf, ffmpeg setzt
   sie in den Rahmen (Titel + „Kostenlos im Browser“ oben, Titelkarte am Anfang, Endkarte mit Logo und
-  wellapps.app), ~12 s. Ton: **eigene Melodie** aus `melodie.mjs` (kleiner Synth, Seed wählt Tonart/Tempo/
-  Akkordfolge/Melodie, −14 LUFS, Ein-/Ausblende) — keine fremde Musik, Beiblatt `Tonquelle: synth`.
+  wellapps.app), ~12 s. Ton: **Musik aus `tools/social/musik/wellapps/`** (kie.ai, Josefs Wahl: 808/Hip-Hop und
+  Festival-Drop; `stuecke.json` mit Startsekunde, Seed wählt), Beiblatt `Tonquelle: eigen`. Nur wenn die Dateien
+  fehlen: Synth-Melodie aus `melodie.mjs` (`Tonquelle: synth`).
   Spiele: 2, 3, 4, 5, 6, 7, 9 — **nie Anigosha (8)**. Lädt ein Spiel nicht oder scheitert sein Skript, nimmt der
   Generator das nächste. Einführungen werden per localStorage übersprungen (Schlüssel aus dem Spiel-Quelltext);
   ändert sich ein Spiel, zuerst `spielzuege.mjs` prüfen. Hinter einem Proxy (Arbeitsumgebung) nutzt der Browser
