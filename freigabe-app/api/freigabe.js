@@ -28,7 +28,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 // Die fuenf App-Schluessel. Absichtlich hier fest und nicht aus apps.json
 // gelesen: Diese Funktion liegt in einem eigenen Vercel-Projekt und hat den
 // Rest des Repos nicht zur Hand.
-const APPS = ['anigosha', 'mahjong', 'wellbooked', 'fullrep', 'swaply'];
+const APPS = ['anigosha', 'mahjong', 'wellbooked', 'fullrep', 'swaply', 'wellapps'];
 
 // ⚠ Seit 17.09.2026 dieses Repo, nicht mehr `almaz6380/anigosha`. Es ist
 // oeffentlich, und damit kosten seine Actions-Laeufe keine Minuten — genau

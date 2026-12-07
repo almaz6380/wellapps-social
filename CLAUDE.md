@@ -133,7 +133,13 @@ entwickelt auf einem Feature-Zweig). Josef hat die Aufnahme freigegeben.
   WELLapps, `lauf.mjs` nimmt sie bei „alle“ nicht mit (nur mit `--app wellapps`). Die Freigabe-Seite
   zeigt sie auch nicht: Sie liest nur Merklisten, die `posten.mjs` je Kanal ablegt, und kennt in
   `freigabe-app/api/freigabe.js` (`APPS`) nur die fünf. „Nur Freigabe-App ohne Kanal“ gibt es nicht.
-- **Freischalten, wenn Konten da sind:** (1) TikTok-Konto als Sandbox-Testnutzer eintragen, Workflow
+- ✅ **Freigeschaltet am 07.12.2026:** Facebook-Seite „WELLapps.app“ (1421649057707827), Instagram @wellapps.app
+  (17841454866692521), TikTok über das Konto **watten_schnapsen** (laut Josef das WELLapps-Konto) →
+  `TIKTOK_REFRESH_TOKEN_WELLAPPS`. `kanaele` gesetzt, `wellapps` in `APPS` von `freigabe.js`.
+- **Facebook-Token erneuern:** Josef legt einen verlängerten Nutzer-Token als Secret `FB_NUTZER_TOKEN` ab,
+  dann Workflow „Facebook-Zugang erneuern“ (`facebook-zugang.yml`) — er leitet ALLE Seiten-Token ab und
+  schreibt `FB_SEITEN_TOKEN_<APP>`. Danach „Social-Zugaenge pruefen“.
+- **Früher (erledigt):**  (1) TikTok-Konto als Sandbox-Testnutzer eintragen, Workflow
   „TikTok-Zugang holen“ mit `app: wellapps` (Option ist schon da) → `TIKTOK_REFRESH_TOKEN_WELLAPPS`.
   (2) Facebook-Seite anlegen, ID nach `apps.json → wellapps.meta.fbSeitenId`, Seiten-Token als
   `FB_SEITEN_TOKEN_WELLAPPS` (danach ALLE Seiten-Token neu ableiten — ein neuer Nutzer-Token tötet die
