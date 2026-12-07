@@ -28,7 +28,7 @@ for (const [key, app] of Object.entries(apps)) {
   if (key.startsWith('_') || typeof app !== 'object') continue;
   const id = app.meta?.fbSeitenId;
   let s = id ? seiten.find((x) => x.id === id) : null;
-  if (!s && key === 'wellapps') s = seiten.find((x) => x.name.trim().toLowerCase() === 'wellapps');
+  if (!s && key === 'wellapps') s = seiten.find((x) => /^wellapps(\.app)?$/i.test(x.name.trim()));
   if (!s) { console.log(`  ${key}: keine Seite gefunden${id ? ' (ID ' + id + ')' : ''}`); fehlt++; continue; }
   fs.writeFileSync(path.join(ziel, key.toUpperCase()), s.access_token);
   const ig = s.instagram_business_account;
