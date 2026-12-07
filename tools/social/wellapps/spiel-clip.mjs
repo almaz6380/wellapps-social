@@ -202,7 +202,7 @@ const MUSIK = join(dirname(fileURLToPath(import.meta.url)), '..', 'musik', 'well
 async function musikstueck({ seed, dauer, ziel }) {
   try {
     const liste = JSON.parse(readFileSync(join(MUSIK, 'stuecke.json'), 'utf8')).stuecke
-      .filter((x) => existsSync(join(MUSIK, x.datei)));
+      .filter((x) => !/^spot/.test(x.datei) && existsSync(join(MUSIK, x.datei))); // spot-* nur fuer den Werbespot
     if (!liste.length) return null;
     const st = liste[Math.abs(Number(seed) || 0) % liste.length];
     await ffmpegText(['-hide_banner', '-y', '-ss', String(st.start), '-t', dauer.toFixed(3),

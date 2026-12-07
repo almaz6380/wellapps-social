@@ -7,7 +7,7 @@
 //   1. Jedes Clip-Spiel (spielzuege.mjs: 2, 3, 4, 5, 6, 7, 9 — nie Anigosha 8) wird
 //      kurz live gespielt; aufgenommen wird nur sein ERSTER Schnitt (aufnahme.mjs).
 //      Scheitert ein Spiel, fehlt es eben; unter vier Spielen bricht der Spot ab.
-//   2. Musik: ein Drop-Stueck aus musik/wellapps/ (Josefs Wahl „Festival-Drop“).
+//   2. Musik: ein spot-Stueck aus musik/wellapps/ (Josefs Wahl „cooler Groove“, vorher Drop).
 //      Gesucht wird der Drop selbst — die Stelle, an der die Lautheit nach einem
 //      ruhigeren Stueck am staerksten anspringt —, dazu Tempo und Schlagraster.
 //      Die Schnitte liegen genau auf den Schlaegen (je 4 Schlaege ≈ 1,8 s).
@@ -148,7 +148,10 @@ async function musikAnalyse(datei, dauer) {
 
 async function musikWaehlen(dauer) {
   const liste = JSON.parse(readFileSync(join(MUSIK, 'stuecke.json'), 'utf8')).stuecke
-    .filter((x) => /^drop/.test(x.datei) && existsSync(join(MUSIK, x.datei)));
+    // Seit 07.12.2026 „cooler Groove" (spot-*): Josef fand den Festival-Drop zu uebertrieben.
+    // Nur falls die fehlen: Drop-Stuecke.
+    .filter((x) => existsSync(join(MUSIK, x.datei)))
+    .filter((x, _, alle) => (alle.some((y) => /^spot/.test(y.datei)) ? /^spot/ : /^drop/).test(x.datei));
   if (!liste.length) throw new Error(`kein Drop-Stueck in ${MUSIK}`);
   const st = liste[Math.abs(Number(seed) || 0) % liste.length];
   const datei = join(MUSIK, st.datei);

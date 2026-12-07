@@ -20,6 +20,17 @@
       "datei": "drop-2.mp3",
       "start": 163.5,
       "stil": "Festival-Drop, Sidechain-Akkorde, euphorisch"
+    },
+    {
+      "datei": "spot-1.mp3",
+      "start": 115.5,
+      "stil": "Cooler Groove (nur Werbespot spiel-mix): ruhiger Beat, warmer Bass, gezupfte Synth-Melodie"
+    },
+    {
+      "datei": "spot-2.mp3",
+      "start": 63,
+      "stil": "Cooler Groove (nur Werbespot spiel-mix)"
     }
-  ]
+  ],
+  "_spot": "Werbespot spiel-mix nimmt nur spot-*.mp3 (Josef 07.12.2026: Festival-Drop zu uebertrieben, Stil A cooler Groove gewaehlt). spiel-clip nimmt alle anderen."
 }
