@@ -1,6 +1,6 @@
 {
   "_quelle": "WELLapps ist die Spieleplattform https://wellapps.app (Code: almaz6380/brainstorm, Ordner plattform/). Die Generatoren liegen in DIESEM Repo unter tools/social/wellapps/ — Begruendung im Kopf von gemeinsam.mjs. Texte und Zahlen stehen in tools/social/wellapps/spiele.json (abgeschrieben von den Spielseiten), Bilder holt der Generator frisch von der Seite (/thumb, /symbol, /screen).",
-  "_regel": "Ehrlich und ohne erfundene Zahlen: jede Zahl im Bild steht so auf wellapps.app. Keine Store-Namen (es gibt keine App im Store; vorflug.mjs verwirft App Store, Google Play, Android, iOS, iPhone) — die Plattform laeuft im Browser. Bei Anigosha (Spiel 8) nur Symbol und die Screenshots ohne Figuren (spiele.json → _bilder). Reels stumm.",
+  "_regel": "Ehrlich und ohne erfundene Zahlen: jede Zahl im Bild steht so auf wellapps.app. Keine Store-Namen (es gibt keine App im Store; vorflug.mjs verwirft App Store, Google Play, Android, iOS, iPhone) — die Plattform laeuft im Browser. Bei Anigosha (Spiel 8) nur Symbol und die Screenshots ohne Figuren (spiele.json → _bilder). Reels stumm — ausser spiel-clip (eigene Synth-Melodie aus wellapps/melodie.mjs, keine fremde Musik).",
   "winkel": [
     {
       "id": "spiel-des-tages",
@@ -72,6 +72,15 @@
       "status": "vorhanden",
       "haken": "8 Spiele. 0 Downloads. — alle Spiele im Schnelldurchlauf mit Titelbild und Kategorie (~17 s, stumm)",
       "schluessel": "plattform",
+      "sprachen": ["de"]
+    },
+    {
+      "id": "spiel-clip",
+      "medium": "reel",
+      "format": "spiel-clip",
+      "status": "vorhanden",
+      "haken": "Echte Spielszenen: ein Spiel wird live auf g<id>.wellapps.app gespielt und in drei schnellen Schnitten aufgenommen, Titel oben, Endkarte mit wellapps.app — MIT eigener, im Code erzeugter Melodie (~12 s, Tonquelle synth). Der Seed waehlt das Spiel (ohne Anigosha); laedt eines nicht, nimmt der Generator das naechste",
+      "schluessel": "spiel",
       "sprachen": ["de"]
     }
   ]

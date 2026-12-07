@@ -131,7 +131,7 @@ entwickelt auf einem Feature-Zweig). Josef hat die Aufnahme freigegeben.
   Screenshot 0 zeigen Anime-Figuren → gesperrt, nur Symbol + Screenshots 1, 2.
 - **Winkel** (`ideen/wellapps.json`): Karten `spiel-des-tages`, `spiel-einblick`, `ohne-download`,
   `handy-pc`, `kategorien`, `entwickler` (70 % der Werbeeinnahmen — steht so auf wellapps.app);
-  Reels `spiel-reel`, `spiele-schau` (stumm). Deutsch, Link `Hier spielen: wellapps.app/spiel/<id>`.
+  Reels `spiel-reel`, `spiele-schau` (stumm), `spiel-clip` (mit eigener Melodie). Deutsch, Link `Hier spielen: wellapps.app/spiel/<id>`.
   `stores` beide `false` → Store-Satz „Im Browser spielen“, und die Leitplanke verwirft jede Nennung
   von App Store/Google Play/Android/iOS.
 - **Noch KEIN Kanal** (`kanaele: []`). Folgen: `posten.mjs` und `zugaenge-pruefen.mjs` überspringen
@@ -151,6 +151,18 @@ entwickelt auf einem Feature-Zweig). Josef hat die Aufnahme freigegeben.
   alten). (3) Instagram-Profil als Business mit der Seite verknüpfen, ID nach `meta.igKontoId`.
   (4) Erst dann die Kanäle in `kanaele` eintragen und `'wellapps'` in `APPS` von `freigabe.js`
   ergänzen (Push dort deployt den Worker). Die Secret-Zeilen in den Workflows stehen schon.
+- **Reel `spiel-clip` (seit 07.12.2026, MIT Ton):** echte Spielszenen statt Screenshots. `post-reel.mjs`
+  reicht das Format an `spiel-clip.mjs` weiter: Chromium spielt das Spiel LIVE unter `https://g<id>.wellapps.app/`
+  (432×768, deviceScaleFactor 2,5; Eingaben je Spiel in `spielzuege.mjs` — Wassersortier-Löser, Mahjong-Paare,
+  Quiz mit der richtigen Antwort aus `/data/de/quiz.json`, Watten-Karten, LoonPop-Gebläse, Mountain Ride und
+  Worm Attack per Pfeiltasten), `aufnahme.mjs` nimmt per CDP-Screencast drei Schnitte à ~3,3 s auf, ffmpeg setzt
+  sie in den Rahmen (Titel + „Kostenlos im Browser“ oben, Titelkarte am Anfang, Endkarte mit Logo und
+  wellapps.app), ~12 s. Ton: **eigene Melodie** aus `melodie.mjs` (kleiner Synth, Seed wählt Tonart/Tempo/
+  Akkordfolge/Melodie, −14 LUFS, Ein-/Ausblende) — keine fremde Musik, Beiblatt `Tonquelle: synth`.
+  Spiele: 2, 3, 4, 5, 6, 7, 9 — **nie Anigosha (8)**. Lädt ein Spiel nicht oder scheitert sein Skript, nimmt der
+  Generator das nächste. Einführungen werden per localStorage übersprungen (Schlüssel aus dem Spiel-Quelltext);
+  ändert sich ein Spiel, zuerst `spielzuege.mjs` prüfen. Hinter einem Proxy (Arbeitsumgebung) nutzt der Browser
+  `HTTPS_PROXY`. Vorschau: `post-reel.mjs --format spiel-clip --spiel 6 --out /tmp/x` (~30–60 s je Video).
 - **Vorschau lokal:** `node tools/social/wellapps/post-bild.mjs --format spiel-des-tages --spiel 7 --out /tmp/x`
   bzw. `post-reel.mjs --format spiel-reel`. Echter Lauf nur auf Josefs Wort: „Social-Tageslauf“ mit
   `apps: wellapps`, erst `modus: trocken`.
