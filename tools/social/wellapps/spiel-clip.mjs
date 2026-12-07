@@ -17,8 +17,9 @@
 //
 // ⚠ Anigosha (8) kommt nie dran (keine Anime-Figuren) — spielzuege.mjs kennt es nicht.
 
-import { mkdirSync, mkdtempSync, rmSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { spawn } from 'node:child_process';
 
@@ -196,6 +197,24 @@ async function grafik(s, tmp) {
 }
 
 // --- 3. Ton: zwei Durchgaenge loudnorm (linear) — kein Pumpen ---------------------------
+// Ein Stueck aus musik/wellapps/ per Seed waehlen und den lautesten Abschnitt als WAV schneiden.
+const MUSIK = join(dirname(fileURLToPath(import.meta.url)), '..', 'musik', 'wellapps');
+async function musikstueck({ seed, dauer, ziel }) {
+  try {
+    const liste = JSON.parse(readFileSync(join(MUSIK, 'stuecke.json'), 'utf8')).stuecke
+      .filter((x) => existsSync(join(MUSIK, x.datei)));
+    if (!liste.length) return null;
+    const st = liste[Math.abs(Number(seed) || 0) % liste.length];
+    await ffmpegText(['-hide_banner', '-y', '-ss', String(st.start), '-t', dauer.toFixed(3),
+      '-i', join(MUSIK, st.datei), '-ac', '2', '-ar', '48000', ziel]);
+    if (!existsSync(ziel) || statSync(ziel).size < 100_000) return null;
+    return { datei: st.datei, start: st.start };
+  } catch (e) {
+    console.warn(`   ⚠ Musik nicht nutzbar (${e.message}) — nehme die eigene Melodie`);
+    return null;
+  }
+}
+
 function ffmpegText(args) {
   return new Promise((res, rej) => {
     const p = spawn(FFMPEG, args, { stdio: ['ignore', 'ignore', 'pipe'] });
@@ -284,7 +303,9 @@ try {
   const dateien = await grafik(s, tmp);
   const laenge = segmente.reduce((x, y) => x + y.dauer, 0) + ENDE;
   const wav = join(tmp, 'melodie.wav');
-  const ton = melodie({ seed, dauer: laenge + 0.5, ziel: wav });
+  // Seit 07.12.2026 (Josef: „besseren und cooleren Sound"): erzeugte Musik aus
+  // musik/wellapps/ (kie.ai, instrumental). Nur falls die fehlt: eigene Synth-Melodie.
+  const ton = (await musikstueck({ seed, dauer: laenge + 0.5, ziel: wav })) ?? melodie({ seed, dauer: laenge + 0.5, ziel: wav });
   const gesamt = await schneiden({ segmente, dateien, wav, ziel });
 
   // ⚠ ffmpeg kann mit 0 enden und nur einen leeren Container schreiben.
@@ -301,9 +322,11 @@ try {
     link: `Hier spielen: ${DOMAIN}/spiel/${s.id}`,
     herkunft: `spielaufnahme (echte Spielszenen, live gespielt und aufgenommen auf g${s.id}.${DOMAIN} — `
       + `eigene Plattform; dazu Symbol und Logo von ${DOMAIN}; keine KI-Menschen, kein Plättchen)`,
-    ton: `synth (eigene Melodie aus wellapps/melodie.mjs, Seed ${seed}, ${ton.bpm} bpm — keine fremde Musik)`,
+    ton: ton.datei
+      ? `eigen (für WELLapps erzeugte Musik, musik/wellapps/${ton.datei} ab ${ton.start} s — keine fremde Musik)`
+      : `synth (eigene Melodie aus wellapps/melodie.mjs, Seed ${seed}, ${ton.bpm} bpm — keine fremde Musik)`,
   });
-  console.log(`✓ ${ziel}  (${s.titel}, ${gesamt.toFixed(1)} s, ${(groesse / 1e6).toFixed(1)} MB, Ton: Melodie ${ton.bpm} bpm)`);
+  console.log(`✓ ${ziel}  (${s.titel}, ${gesamt.toFixed(1)} s, ${(groesse / 1e6).toFixed(1)} MB, Ton: ${ton.datei ?? 'Melodie ' + ton.bpm + ' bpm'})`);
 } finally {
   rmSync(tmp, { recursive: true, force: true });
 }

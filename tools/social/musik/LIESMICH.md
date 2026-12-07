@@ -66,3 +66,12 @@ das Video ist also richtig; hart abgeschnittene Musik klingt nach Aussetzer.
 
 Für die anderen vier Apps gibt es noch keinen Eintrag. Ohne Eintrag bleibt die
 Diashow stumm — das ist der bisherige Zustand, kein Fehler.
+
+## WELLapps (07.12.2026)
+
+`musik/wellapps/` — sechs Stücke von kie.ai/Suno V5 (instrumental), drei Richtungen
+(„spiel“ energetisch, „groove“ funky, „arcade“ Synth-Arpeggien), erzeugt mit
+`musik-erzeugen.mjs --app wellapps|wellapps2|wellapps3` auf Josefs Wunsch nach
+„besserem und coolerem Sound“. `stuecke.json` nennt je Stück die Startsekunde des
+lautesten Abschnitts; `wellapps/spiel-clip.mjs` wählt per Seed eines und fällt nur
+ohne Dateien auf die Synth-Melodie zurück. Tonquelle im Beiblatt: `eigen`.

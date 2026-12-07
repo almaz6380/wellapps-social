@@ -51,6 +51,23 @@ const STILE = {
     stil: ['steady driving drums', 'punchy bass', 'bright synth stabs', 'motivating',
       'forward momentum', 'clean production', 'instrumental'].join(', '),
   },
+  // WELLapps (07.12.2026): kurze Spiel-Clips, 12 s. Muss sofort zuenden,
+  // kein langes Intro. Drei Richtungen, damit der Kanal nicht immer gleich klingt.
+  wellapps: {
+    titel: 'WELLapps Play',
+    stil: ['punchy energetic drums', 'bouncy synth bass', 'bright catchy lead synth', 'playful',
+      'game energy', 'hook from the first second', 'no intro', 'clean loud mix', 'instrumental'].join(', '),
+  },
+  wellapps2: {
+    titel: 'WELLapps Groove',
+    stil: ['funky slap bass', 'tight claps', 'bright brass stabs', 'groovy', 'feel-good',
+      'confident swagger', 'starts immediately', 'instrumental'].join(', '),
+  },
+  wellapps3: {
+    titel: 'WELLapps Arcade',
+    stil: ['retro arcade lead synth', 'fast arpeggios', 'driving electronic drums', 'heavy sub bass drop',
+      'exciting', 'high energy', 'starts immediately', 'instrumental'].join(', '),
+  },
   swaply: {
     // ⚠ Swaply begleitet Menschen beim Ablegen einer Gewohnheit. Ein
     // antreibender Teppich waere hier falsch: Der Ton soll tragen, nicht
