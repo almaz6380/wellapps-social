@@ -234,21 +234,31 @@ body{font-family:Outfit,sans-serif;color:${F.text};position:relative}
 .passt{line-height:1.25}
 `;
 
-const ETAPPEN = ['Kostenlos', 'Ohne Download', 'Handy & PC'];
+// Sprache: `--sprache en` (Josef, 07.12.2026: englische Fassung). Nur Texte und Caption — die
+// Spiele werden weiter auf Deutsch gespielt, weil die Spielskripte (spielzuege.mjs) deutsche
+// Knopftexte anklicken; mit en-US fielen 3 von 6 Spielen aus.
+const _si = process.argv.indexOf('--sprache');
+const EN = _si !== -1 && process.argv[_si + 1] === 'en';
+const T = EN
+  ? { hook: ['1 site.', 'Tons of', 'games.'], etappen: ['Free', 'No download', 'Phone & PC'], kachel: ['All on', 'one site.'],
+      zeile: 'Free · No download · Phone &amp; PC', jetzt: 'Play now!', ende: 'Free · No download · No sign-up' }
+  : { hook: ['1 Seite.', 'Jede Menge', 'Spiele.'], etappen: ['Kostenlos', 'Ohne Download', 'Handy & PC'], kachel: ['Alles auf', 'einer Seite.'],
+      zeile: 'Kostenlos · Ohne Download · Handy &amp; PC', jetzt: 'Jetzt spielen!', ende: 'Kostenlos · Ohne Download · Ohne Anmeldung' };
+const ETAPPEN = T.etappen;
 
 function schnittHtml(i, n, s, symbol) {
   const name = `<div class="name" style="top:${NAME_Y[s.id] ?? 1270}px"><img src="${symbol}"><div class="passt">${esc(s.titel)}</div></div>`;
   if (i === 0) {
     return `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,11,24,.15),rgba(5,11,24,.55) 30%,rgba(5,11,24,.55) 55%,rgba(5,11,24,.1))"></div>
     <div class="tafel" style="top:420px;padding:50px 40px">
-      <div class="gross passt">1 Seite.</div>
-      <div class="gross passt verlauf" style="font-size:112px;margin-top:10px">Jede Menge</div>
-      <div class="gross passt verlauf" style="font-size:112px">Spiele.</div>
+      <div class="gross passt">${T.hook[0]}</div>
+      <div class="gross passt verlauf" style="font-size:112px;margin-top:10px">${T.hook[1]}</div>
+      <div class="gross passt verlauf" style="font-size:112px">${T.hook[2]}</div>
     </div>${name}`;
   }
   const e = ETAPPEN[Math.min(ETAPPEN.length - 1, Math.floor((i - 1) * ETAPPEN.length / Math.max(1, n - 1)))];
   return `<div class="tafel" style="top:300px"><div class="gross passt" style="font-size:${e.length > 11 ? 112 : 128}px">
-    ${e === 'Kostenlos' ? `<span class="verlauf">${e}</span>` : esc(e).replace('&amp;', '<span class="verlauf">&amp;</span>')}</div></div>${name}`;
+    ${e === ETAPPEN[0] ? `<span class="verlauf">${e}</span>` : esc(e).replace('&amp;', '<span class="verlauf">&amp;</span>')}</div></div>${name}`;
 }
 
 function etappeVon(i, n) {
@@ -257,14 +267,14 @@ function etappeVon(i, n) {
 
 function kachelHtml(symbole) {
   return `<div class="grund"></div><div class="glanz"></div>
-  <div class="passt" style="position:absolute;left:60px;right:60px;top:260px;text-align:center;font-size:104px;font-weight:900;white-space:nowrap">Alles auf</div>
-  <div class="passt verlauf" style="position:absolute;left:60px;right:60px;top:380px;text-align:center;font-size:104px;font-weight:900;white-space:nowrap">einer Seite.</div>
+  <div class="passt" style="position:absolute;left:60px;right:60px;top:260px;text-align:center;font-size:104px;font-weight:900;white-space:nowrap">${T.kachel[0]}</div>
+  <div class="passt verlauf" style="position:absolute;left:60px;right:60px;top:380px;text-align:center;font-size:104px;font-weight:900;white-space:nowrap">${T.kachel[1]}</div>
   <div style="position:absolute;left:130px;right:130px;top:600px;display:grid;grid-template-columns:repeat(3,1fr);gap:46px;justify-items:center">
     ${symbole.map((u, i) => `<img class="kachel" data-i="${i}" src="${u}" style="width:220px;height:220px;border-radius:52px;
       box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 0 3px rgba(120,200,255,.35);opacity:0">`).join('')}
   </div>
   <div class="passt" style="position:absolute;left:60px;right:60px;top:${600 + 3 * 266 + 40}px;text-align:center;font-size:46px;font-weight:700;color:${F.leise};white-space:nowrap">
-    Kostenlos · Ohne Download · Handy &amp; PC</div>`;
+    ${T.zeile}</div>`;
 }
 
 function endeHtml() {
@@ -272,10 +282,10 @@ function endeHtml() {
   <div id="ende" style="position:absolute;left:0;right:0;top:400px;display:flex;flex-direction:column;align-items:center;gap:46px;text-align:center">
     <img src="${logoUrl()}" style="width:280px;height:280px;border-radius:64px;box-shadow:0 0 90px rgba(56,225,255,.5)">
     <div style="font-size:104px;font-weight:800">WELL<span class="verlauf">apps</span></div>
-    <div class="passt" style="font-size:92px;font-weight:900;white-space:nowrap">Jetzt spielen!</div>
+    <div class="passt" style="font-size:92px;font-weight:900;white-space:nowrap">${T.jetzt}</div>
     <div id="pille" style="margin-top:20px;padding:30px 64px;border-radius:999px;font-size:72px;font-weight:800;color:${F.aufAkzent};
       background:linear-gradient(135deg,${F.akzent},${F.blau})">${esc(DOMAIN)}</div>
-    <div style="font-size:42px;color:${F.leise}">Kostenlos · Ohne Download · Ohne Anmeldung</div>
+    <div style="font-size:42px;color:${F.leise}">${T.ende}</div>
   </div>`;
 }
 
@@ -417,11 +427,16 @@ try {
   const gezeigt = szenen.map((sz) => SPIELE.find((x) => x.id === sz.id).titel);
   beiblatt({
     ordner: out, name, format, seed,
-    caption: '1 Seite. Jede Menge Spiele. 🎮\n\n'
-      + `${gezeigt.join(', ')} – und mehr. Alles direkt im Browser: kostenlos, ohne Download, `
-      + 'ohne Anmeldung, auf dem Handy und am PC.\n\nWelches spielst du zuerst?\n\n'
-      + tags('gratisspiele', 'onlinespiele', 'handyspiele', 'gaming'),
-    link: `Hier spielen: ${DOMAIN}`,
+    caption: EN
+      ? '1 site. Tons of games. 🎮\n\n'
+        + `${gezeigt.join(', ')} and more. Everything right in your browser: free, no download, `
+        + 'no sign-up, on your phone and on PC.\n\nWhich one are you playing first?\n\n'
+        + tags('freegames', 'mobilegames', 'gaming').replace('#browserspiele', '#browsergames')
+      : '1 Seite. Jede Menge Spiele. 🎮\n\n'
+        + `${gezeigt.join(', ')} – und mehr. Alles direkt im Browser: kostenlos, ohne Download, `
+        + 'ohne Anmeldung, auf dem Handy und am PC.\n\nWelches spielst du zuerst?\n\n'
+        + tags('gratisspiele', 'onlinespiele', 'handyspiele', 'gaming'),
+    link: EN ? `Play here: ${DOMAIN}/en/` : `Hier spielen: ${DOMAIN}`,
     herkunft: `spielaufnahme (echte Spielszenen, live gespielt und aufgenommen auf g<id>.${DOMAIN} fuer Spiel `
       + `${szenen.map((x) => x.id).join(', ')} — eigene Plattform; dazu Symbole und Logo von ${DOMAIN}; `
       + 'keine KI-Menschen, kein Plättchen)',
