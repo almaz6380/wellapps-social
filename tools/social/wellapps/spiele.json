@@ -1,0 +1,71 @@
+{
+  "_quelle": "Abgeschrieben von den Spielseiten https://wellapps.app/spiel/<id> (Beschreibung, Kategorie) und aus brainstorm/plattform/src/inhalte/de.js, Stand 07.12.2026. Keine Zahl ist erfunden: Jede steht dort so. Kommt ein Spiel dazu oder aendert sich eine Zahl, HIER nachziehen — die Bilder holt der Generator ohnehin frisch von der Seite.",
+  "_bilder": "titelbild = /thumb/<id>, symbol = /symbol/<id>, screens = Indizes fuer /screen/<id>/<n>. ⚠ Nur was hier freigegeben ist, kommt ins Bild. Anigosha (8): Titelbild und Screenshot 0 zeigen Anime-Figuren (darunter ein kleines Bild einer bekannten Serienfigur) — Takedown-Risiko wie bei Anigoshas eigenem Kanal, deshalb nur Symbol und Screenshots 1 und 2.",
+  "_entwickler": "70 % der Werbeeinnahmen an die Entwickler: steht so auf https://wellapps.app (Startseite, Block „Für Entwickler\") und auf /ueber; COMMISSION_PCT = 30 in plattform/wrangler.toml.",
+  "spiele": [
+    {
+      "id": 2, "titel": "FixTheMix", "kategorie": "Rätsel", "emoji": "🧩",
+      "satz": "Sortiere die bunten Getränke, bis in jedem Glas nur noch eine Farbe ist.",
+      "fakten": ["999 Level", "Tagesrätsel", "Duelle gegen Computer-Gäste"],
+      "hashtags": ["sortierspiel", "raetselspiel", "puzzle"],
+      "titelbild": true, "screens": [0, 1]
+    },
+    {
+      "id": 3, "titel": "Doppeldeutsch", "untertitel": "Watten & Schnapsen", "kategorie": "Karten & Brett", "emoji": "🃏",
+      "satz": "Watten, Schnapsen, Sechsundsechzig und Dreierschnapsen mit dem doppeldeutschen Blatt.",
+      "fakten": ["Watten in 4 Varianten", "Schnapsen & Sechsundsechzig", "gegen den Computer"],
+      "hashtags": ["watten", "schnapsen", "kartenspiel"],
+      "titelbild": true, "screens": [0, 1]
+    },
+    {
+      "id": 4, "titel": "Weltgeschichte", "kategorie": "Quiz & Wissen", "emoji": "🧠",
+      "satz": "Die ganze Geschichte der Menschheit zum Entdecken und Mitraten.",
+      "fakten": ["25 Epochen", "über 600 Ereignisse", "1.300 Quizfragen"],
+      "hashtags": ["geschichte", "quiz", "wissen"],
+      "titelbild": true, "screens": [0, 1, 3]
+    },
+    {
+      "id": 5, "titel": "Mahjong Royale", "kategorie": "Rätsel", "emoji": "🧩",
+      "satz": "Mahjong Solitaire: Finde zwei gleiche, freie Steine und räume das Brett ab.",
+      "fakten": ["Solitaire", "Mahjong Connect", "Zen-Modus"],
+      "hashtags": ["mahjong", "mahjongsolitaire", "puzzle"],
+      "titelbild": true, "screens": [0, 1, 4]
+    },
+    {
+      "id": 6, "titel": "LoonPop", "kategorie": "Geschick", "emoji": "🎯",
+      "satz": "Halte das Laubgebläse unter den Ballon und blase ihn an den Nadeln vorbei nach oben.",
+      "fakten": ["Vier Welten", "51 Level", "Nadeln sind endgültig"],
+      "hashtags": ["geschicklichkeitsspiel", "casualgame", "ballon"],
+      "titelbild": true, "screens": [0, 1, 2, 3]
+    },
+    {
+      "id": 7, "titel": "Mountain Ride", "kategorie": "Sport", "emoji": "🏂",
+      "satz": "Snowboard-Abfahrt in 3D: ein endloser Hang, und mit jedem Meter wird es schneller.",
+      "fakten": ["Endloser Hang in 3D", "Sprünge & Tricks", "Ausweichen im Sekundentakt"],
+      "hashtags": ["snowboard", "wintersport", "sportspiel"],
+      "titelbild": true, "screens": [1, 2, 3]
+    },
+    {
+      "id": 8, "titel": "Anigosha", "untertitel": "Anime-Quiz", "kategorie": "Quiz & Wissen", "emoji": "🧠",
+      "satz": "Wie gut kennst du One Piece, Naruto, Attack on Titan und über 30 weitere Anime?",
+      "fakten": ["Über 1.300 Fragen", "mehr als 30 Serien", "Klassisch, Blitz, Survival"],
+      "hashtags": ["animequiz", "anime", "quiz"],
+      "titelbild": false, "screens": [1, 2]
+    },
+    {
+      "id": 9, "titel": "Worm Attack", "untertitel": "Wurm-Duell", "kategorie": "Action", "emoji": "⚡",
+      "satz": "Steuere deinen Wurm durch die runde Arena, schnapp dir Joker und bring deinen Gegner zum Crash.",
+      "fakten": ["6 Arenen", "Bosse", "zu zweit an einem Gerät"],
+      "hashtags": ["actionspiel", "snakegame", "arcade"],
+      "titelbild": true, "screens": [1, 2, 3, 4]
+    }
+  ],
+  "kategorien": [
+    { "name": "Action", "emoji": "⚡" },
+    { "name": "Geschick", "emoji": "🎯" },
+    { "name": "Karten & Brett", "emoji": "🃏" },
+    { "name": "Quiz & Wissen", "emoji": "🧠" },
+    { "name": "Rätsel", "emoji": "🧩" },
+    { "name": "Sport", "emoji": "⚽" }
+  ]
+}

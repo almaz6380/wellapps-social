@@ -195,6 +195,21 @@ export function aufruf({ appSchluessel, app, post, wuerfel, out }) {
     };
   }
 
+  // WELLapps, die Spieleplattform (07.12.2026). Beide Generatoren liegen in
+  // DIESEM Repo (tools/social/wellapps/) — `app.pfad` zeigt auf dieses Repo,
+  // siehe apps.json → wellapps.regeln._pfad. `out` kommt hier absolut herein
+  // (wellapps steht nicht in HAENGT_AN_WURZEL), die Generatoren nehmen ihn
+  // so, wie er ist.
+  if (appSchluessel === 'wellapps') {
+    const skript = post.medium === 'reel'
+      ? 'tools/social/wellapps/post-reel.mjs' : 'tools/social/wellapps/post-bild.mjs';
+    return {
+      schritte: [n(skript, '--format', post.format, '--seed', String(post.seed),
+        '--name', post.dateiname, '--out', isAbsolute(out) ? out : join(p, out))],
+      endung: post.medium === 'reel' ? '.mp4' : '.jpg',
+    };
+  }
+
   if (appSchluessel === 'anigosha') {
     if (post.medium === 'reel') {
       const kat = anigoshaKategorien(p);

@@ -61,6 +61,7 @@ jobs:
           TIKTOK_REFRESH_TOKEN_WELLBOOKED: ${{ secrets.TIKTOK_REFRESH_TOKEN_WELLBOOKED }}
           TIKTOK_REFRESH_TOKEN_FULLREP: ${{ secrets.TIKTOK_REFRESH_TOKEN_FULLREP }}
           TIKTOK_REFRESH_TOKEN_SWAPLY: ${{ secrets.TIKTOK_REFRESH_TOKEN_SWAPLY }}
+          TIKTOK_REFRESH_TOKEN_WELLAPPS: ${{ secrets.TIKTOK_REFRESH_TOKEN_WELLAPPS }}
           BLOB_TOKEN: ${{ secrets.BLOB_TOKEN }}
           MODUS: ${{ inputs.modus }}
           TIKTOK: ${{ inputs.tiktok }}

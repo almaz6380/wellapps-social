@@ -48,6 +48,7 @@ jobs:
           FB_SEITEN_TOKEN_WELLBOOKED: ${{ secrets.FB_SEITEN_TOKEN_WELLBOOKED }}
           FB_SEITEN_TOKEN_FULLREP: ${{ secrets.FB_SEITEN_TOKEN_FULLREP }}
           FB_SEITEN_TOKEN_SWAPLY: ${{ secrets.FB_SEITEN_TOKEN_SWAPLY }}
+          FB_SEITEN_TOKEN_WELLAPPS: ${{ secrets.FB_SEITEN_TOKEN_WELLAPPS }}
           MODUS: ${{ inputs.modus }}
           APPS: ${{ inputs.apps }}
           IDS: ${{ inputs.ids }}

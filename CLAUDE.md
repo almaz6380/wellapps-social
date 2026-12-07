@@ -111,6 +111,39 @@ bei „client_key" zuerst diese Tabelle und die Testnutzer-Liste prüfen, nicht 
 Ein „Unternehmenskonto" braucht es dafür nicht; ein gewöhnliches TikTok-Konto reicht (die Umstellung, nach
 der man suchen würde, gibt es in der App so nicht mehr).
 
+## WELLapps — die Spieleplattform als sechste „App“ (seit 07.12.2026)
+
+https://wellapps.app (kostenlose Browserspiele; Code in `almaz6380/brainstorm`, Ordner `plattform/`,
+entwickelt auf einem Feature-Zweig). Josef hat die Aufnahme freigegeben.
+
+- **Motor liegt HIER**, `tools/social/wellapps/` (`post-bild.mjs`, `post-reel.mjs`, `gemeinsam.mjs`,
+  `spiele.json`, `logo.png`). Grund: Ein Motor gehört auf den Standardzweig seines Repos, brainstorm
+  entwickelt nicht auf main — und der Motor braucht von dort nichts. `apps.json → wellapps.pfad` zeigt
+  deshalb auf `/home/user/wellapps-social` (Runner: `$SOCIAL_WURZEL/wellapps-social`, kein Extra-Checkout).
+- **Bilder kommen live von der Seite** (`/thumb/<id>`, `/symbol/<id>`, `/screen/<id>/<n>`); antwortet sie
+  nicht, bricht der Generator ab. **Texte und Zahlen** stehen in `spiele.json`, abgeschrieben von den
+  Spielseiten — nichts erfunden. Neues Spiel = Eintrag dort. ⚠ Anigosha (Spiel 8): Titelbild und
+  Screenshot 0 zeigen Anime-Figuren → gesperrt, nur Symbol + Screenshots 1, 2.
+- **Winkel** (`ideen/wellapps.json`): Karten `spiel-des-tages`, `spiel-einblick`, `ohne-download`,
+  `handy-pc`, `kategorien`, `entwickler` (70 % der Werbeeinnahmen — steht so auf wellapps.app);
+  Reels `spiel-reel`, `spiele-schau` (stumm). Deutsch, Link `Hier spielen: wellapps.app/spiel/<id>`.
+  `stores` beide `false` → Store-Satz „Im Browser spielen“, und die Leitplanke verwirft jede Nennung
+  von App Store/Google Play/Android/iOS.
+- **Noch KEIN Kanal** (`kanaele: []`). Folgen: `posten.mjs` und `zugaenge-pruefen.mjs` überspringen
+  WELLapps, `lauf.mjs` nimmt sie bei „alle“ nicht mit (nur mit `--app wellapps`). Die Freigabe-Seite
+  zeigt sie auch nicht: Sie liest nur Merklisten, die `posten.mjs` je Kanal ablegt, und kennt in
+  `freigabe-app/api/freigabe.js` (`APPS`) nur die fünf. „Nur Freigabe-App ohne Kanal“ gibt es nicht.
+- **Freischalten, wenn Konten da sind:** (1) TikTok-Konto als Sandbox-Testnutzer eintragen, Workflow
+  „TikTok-Zugang holen“ mit `app: wellapps` (Option ist schon da) → `TIKTOK_REFRESH_TOKEN_WELLAPPS`.
+  (2) Facebook-Seite anlegen, ID nach `apps.json → wellapps.meta.fbSeitenId`, Seiten-Token als
+  `FB_SEITEN_TOKEN_WELLAPPS` (danach ALLE Seiten-Token neu ableiten — ein neuer Nutzer-Token tötet die
+  alten). (3) Instagram-Profil als Business mit der Seite verknüpfen, ID nach `meta.igKontoId`.
+  (4) Erst dann die Kanäle in `kanaele` eintragen und `'wellapps'` in `APPS` von `freigabe.js`
+  ergänzen (Push dort deployt den Worker). Die Secret-Zeilen in den Workflows stehen schon.
+- **Vorschau lokal:** `node tools/social/wellapps/post-bild.mjs --format spiel-des-tages --spiel 7 --out /tmp/x`
+  bzw. `post-reel.mjs --format spiel-reel`. Echter Lauf nur auf Josefs Wort: „Social-Tageslauf“ mit
+  `apps: wellapps`, erst `modus: trocken`.
+
 ## In einem Satz
 
 Die Automatik erzeugt jeden Morgen für alle fünf Apps (Anigosha, Mahjong Royale,
@@ -305,6 +338,7 @@ vorderen Teil. Zwei Ausnahmen laufen aus DIESEM Repo: `tools/social/reels-fremd/
 | WELLbooked! | `almaz6380/wellbooked` | `wellbooked` | `docs/social/post-bild.mjs`; Reel von hier (`reels-fremd`) |
 | FullRep | `almaz6380/MyPeak` | `mypeak` ⚠ | `scripts/post-reel.mjs`, `scripts/post-bild.mjs` |
 | Swaply | `almaz6380/swaply` | `swaply` | `scripts/post-bild.mjs` — ⚠ nur auf `claude/swaply-icon-farben`, siehe unten; Reel von hier |
+| WELLapps (Spieleplattform) | dieses Repo | `wellapps-social` | `tools/social/wellapps/post-bild.mjs`, `tools/social/wellapps/post-reel.mjs` — siehe Abschnitt „WELLapps“ |
 
 ## Die Werkzeuge (GitHub Actions)
 

@@ -147,6 +147,10 @@ function vorflugProbe() {
       app: 'anigosha', post: { sprache: 'de' },
       texte: { caption: 'Hol es dir: https://apps.apple.com/app/id6797757350' } },
 
+    { name: 'WELLapps nennt einen Store (es gibt keine App im Store)',
+      app: 'wellapps', post: { sprache: 'de', medium: 'bild' },
+      texte: { caption: 'Spiel des Tages: LoonPop. Jetzt auch fuer Android.' } },
+
     { name: 'Sechs Hashtags (erlaubt sind fuenf)',
       app: 'anigosha', post: { sprache: 'de' },
       texte: { caption: 'Nur echte Fans schaffen 3/3.',
@@ -229,6 +233,13 @@ function vorflugProbe() {
         applink: 'Hier laden: anigosha.vercel.app/get',
         hashtags: '#anigosha #anime #animequiz #quiz #otaku',
         medienherkunft: 'typografie' } },
+
+    { name: 'WELLapps korrekt: Browser, Handy und PC, eigener Link',
+      app: 'wellapps', post: { sprache: 'de', medium: 'bild' },
+      texte: { caption: 'Spiel des Tages: LoonPop. Kostenlos im Browser – ohne Download, ohne Anmeldung, auf dem Handy und am PC.',
+        applink: 'Hier spielen: wellapps.app/spiel/6',
+        hashtags: '#wellapps #browserspiele #geschicklichkeitsspiel #casualgame #ballon',
+        medienherkunft: 'spielbilder (Titelbild, Symbol und Screenshots der eigenen Plattform)' } },
 
     { name: 'WELLbooked!-Hashtag ohne Ausrufezeichen ist erlaubt',
       // ⚠ In #WELLbooked ist das „!" nicht moeglich. Die Marken-Regel nimmt
@@ -530,6 +541,16 @@ async function tageslauf() {
   let vorschau = null;
   for (const k of appSchluessel) {
     const app = APPS[k];
+    // ⚠ Eine App OHNE Kanal laeuft bei „alle" nicht mit (07.12.2026, WELLapps).
+    // Sie haette nirgends hin gekonnt — posten.mjs ueberspringt sie —, aber
+    // trotzdem gerendert, Winkel im Ledger verbraucht und mit jedem Ausfall der
+    // Seite den ganzen Lauf rot gefaerbt. Mit `--app <name>` laeuft sie, damit
+    // sich ein Probelauf ohne Konten machen laesst.
+    if (!NUR_APP && !app.kanaele?.length) {
+      console.log(`━━ ${app.name}\n   uebersprungen — in apps.json steht noch kein Kanal `
+        + `(nur mit --app ${k})\n`);
+      continue;
+    }
     if (echt && k === 'mahjong') {
       try { vorschau = await starteVorschau(app); }
       catch (e) { console.log(`   ✗ ${e.message}`); }

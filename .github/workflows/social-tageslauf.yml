@@ -40,7 +40,7 @@ on:
   workflow_dispatch:
     inputs:
       apps:
-        description: 'Welche Apps? Kommagetrennt (anigosha,mahjong,wellbooked,fullrep,swaply) oder alle'
+        description: 'Welche Apps? Kommagetrennt (anigosha,mahjong,wellbooked,fullrep,swaply,wellapps) oder alle'
         type: string
         default: anigosha
       modus:
@@ -497,6 +497,11 @@ jobs:
           FB_SEITEN_TOKEN_WELLBOOKED: ${{ secrets.FB_SEITEN_TOKEN_WELLBOOKED }}
           FB_SEITEN_TOKEN_FULLREP: ${{ secrets.FB_SEITEN_TOKEN_FULLREP }}
           FB_SEITEN_TOKEN_SWAPLY: ${{ secrets.FB_SEITEN_TOKEN_SWAPLY }}
+          # WELLapps (07.12.2026): Die Secrets gibt es noch nicht — leer ist hier
+          # harmlos, solange in apps.json `kanaele` leer ist (posten.mjs
+          # ueberspringt die App dann). Eingetragen, damit beim Freischalten
+          # nur apps.json geaendert werden muss.
+          FB_SEITEN_TOKEN_WELLAPPS: ${{ secrets.FB_SEITEN_TOKEN_WELLAPPS }}
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN_ANIGOSHA: ${{ secrets.TIKTOK_REFRESH_TOKEN_ANIGOSHA }}
@@ -504,6 +509,7 @@ jobs:
           TIKTOK_REFRESH_TOKEN_WELLBOOKED: ${{ secrets.TIKTOK_REFRESH_TOKEN_WELLBOOKED }}
           TIKTOK_REFRESH_TOKEN_FULLREP: ${{ secrets.TIKTOK_REFRESH_TOKEN_FULLREP }}
           TIKTOK_REFRESH_TOKEN_SWAPLY: ${{ secrets.TIKTOK_REFRESH_TOKEN_SWAPLY }}
+          TIKTOK_REFRESH_TOKEN_WELLAPPS: ${{ secrets.TIKTOK_REFRESH_TOKEN_WELLAPPS }}
           BLOB_TOKEN: ${{ secrets.BLOB_TOKEN }}
           APPS: ${{ steps.plan.outputs.apps }}
           DATUM: ${{ steps.plan.outputs.datum }}

@@ -1,0 +1,78 @@
+{
+  "_quelle": "WELLapps ist die Spieleplattform https://wellapps.app (Code: almaz6380/brainstorm, Ordner plattform/). Die Generatoren liegen in DIESEM Repo unter tools/social/wellapps/ — Begruendung im Kopf von gemeinsam.mjs. Texte und Zahlen stehen in tools/social/wellapps/spiele.json (abgeschrieben von den Spielseiten), Bilder holt der Generator frisch von der Seite (/thumb, /symbol, /screen).",
+  "_regel": "Ehrlich und ohne erfundene Zahlen: jede Zahl im Bild steht so auf wellapps.app. Keine Store-Namen (es gibt keine App im Store; vorflug.mjs verwirft App Store, Google Play, Android, iOS, iPhone) — die Plattform laeuft im Browser. Bei Anigosha (Spiel 8) nur Symbol und die Screenshots ohne Figuren (spiele.json → _bilder). Reels stumm.",
+  "winkel": [
+    {
+      "id": "spiel-des-tages",
+      "medium": "bild",
+      "format": "spiel-des-tages",
+      "status": "vorhanden",
+      "haken": "Ein Spiel gross: Titelbild, Symbol, ein Satz, drei Fakten. Der Seed waehlt das Spiel — bei acht Spielen ist jedes etwa alle acht Laeufe dran",
+      "schluessel": "spiel",
+      "sprachen": ["de"]
+    },
+    {
+      "id": "spiel-einblick",
+      "medium": "bild",
+      "format": "spiel-einblick",
+      "status": "vorhanden",
+      "haken": "Drei echte Screenshots eines Spiels nebeneinander — zeigt, wie es sich spielt, statt es zu beschreiben",
+      "schluessel": "spiel",
+      "sprachen": ["de"]
+    },
+    {
+      "id": "ohne-download",
+      "medium": "bild",
+      "format": "ohne-download",
+      "status": "vorhanden",
+      "haken": "Das Versprechen der Plattform in drei Zeilen: Kostenlos. Ohne Download. Ohne Anmeldung. Darunter alle Spielsymbole",
+      "schluessel": "plattform",
+      "sprachen": ["de"]
+    },
+    {
+      "id": "handy-pc",
+      "medium": "bild",
+      "format": "handy-pc",
+      "status": "vorhanden",
+      "haken": "Ein Link. Handy und PC. — dasselbe Spiel auf Monitor und Handy",
+      "schluessel": "spiel",
+      "sprachen": ["de"]
+    },
+    {
+      "id": "kategorien",
+      "medium": "bild",
+      "format": "kategorien",
+      "status": "vorhanden",
+      "haken": "Was spielst du heute? Die sechs Kategorien mit ihren Spielen",
+      "schluessel": "plattform",
+      "sprachen": ["de"]
+    },
+    {
+      "id": "entwickler",
+      "medium": "bild",
+      "format": "entwickler",
+      "status": "vorhanden",
+      "haken": "An Entwickler: 70 % der Werbeeinnahmen, verteilt nach Spielzeit (so steht es auf wellapps.app und /ueber)",
+      "schluessel": "entwickler",
+      "sprachen": ["de"]
+    },
+    {
+      "id": "spiel-reel",
+      "medium": "reel",
+      "format": "spiel-reel",
+      "status": "vorhanden",
+      "haken": "Ein Spiel als Video: Symbol und Titel, seine Screenshots im Handy mit je einem Fakt, Schluss mit wellapps.app (~14 s, stumm)",
+      "schluessel": "spiel",
+      "sprachen": ["de"]
+    },
+    {
+      "id": "spiele-schau",
+      "medium": "reel",
+      "format": "spiele-schau",
+      "status": "vorhanden",
+      "haken": "8 Spiele. 0 Downloads. — alle Spiele im Schnelldurchlauf mit Titelbild und Kategorie (~17 s, stumm)",
+      "schluessel": "plattform",
+      "sprachen": ["de"]
+    }
+  ]
+}
