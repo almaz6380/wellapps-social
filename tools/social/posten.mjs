@@ -850,7 +850,7 @@ for (const p of posten) {
             // Anlegen des Containers, aber ein spaeter Zugriff ist nicht
             // ausgeschlossen. `aufraeumen` bleibt Sache des Freigabe-Laufs.
           } else {
-            console.log(`   ✓ instagram  ${r.urls?.length >= 2 ? `${r.urls.length} Folien liegen` : "Bild liegt"} bereit — Container entsteht beim Freigeben`);
+            console.log(`   ✓ instagram  ${r.urls?.length >= 2 ? `${r.urls.length} Folien liegen` : istVideo ? "Reel liegt" : "Bild liegt"} bereit — Container entsteht beim Freigeben`);
             if (!merkliste.has(p.app)) merkliste.set(p.app, []);
             merkliste.get(p.app).push({
               datei: basename(p.medium), url: r.url, blobPfad: r.pfad,
