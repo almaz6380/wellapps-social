@@ -14,6 +14,8 @@
 //                 MIT Ton) — eigener Generator, siehe spiel-clip.mjs
 //   spiel-mix     Werbespot: Szenen aus allen Spielen im Takt eines Drops,
 //                 „1 Seite. Jede Menge Spiele.“ (~18 s, MIT Ton) — spiel-mix.mjs
+//   alt-spot      alter App-Spot (Mahjong/Anigosha) mit WELLapps-Vorspann und
+//                 -Endkarte (~17 s, MIT Ton) — alt-spot.mjs
 //
 // ⚠ Stumm (`-an`). Fremde Musik hat in einem kommerziellen Beitrag nichts zu
 // suchen (dieselbe Regel wie bei Mahjong). Ton legt Josef, wenn er will, in der
@@ -47,6 +49,11 @@ if (format === 'spiel-clip') {
 // `spiel-mix`: der Werbespot aus Szenen ALLER Spiele, im Takt geschnitten.
 if (format === 'spiel-mix') {
   await import('./spiel-mix.mjs');
+  process.exit(0);
+}
+// `alt-spot`: ein fertiger App-Spot (Mahjong, Anigosha) mit WELLapps-Vorspann und -Endkarte.
+if (format === 'alt-spot') {
+  await import('./alt-spot.mjs');
   process.exit(0);
 }
 const DOMAIN = SEITE.replace(/^https?:\/\//, '');
