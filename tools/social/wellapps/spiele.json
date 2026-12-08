@@ -1,5 +1,6 @@
 {
   "_quelle": "Abgeschrieben von den Spielseiten https://wellapps.app/spiel/<id> (Beschreibung, Kategorie) und aus brainstorm/plattform/src/inhalte/de.js, Stand 07.12.2026. Keine Zahl ist erfunden: Jede steht dort so. Kommt ein Spiel dazu oder aendert sich eine Zahl, HIER nachziehen — die Bilder holt der Generator ohnehin frisch von der Seite.",
+  "_titel_en": "titel_en = Name, den das Spiel selbst auf Englisch zeigt (locale en-US, 08.12.2026). Fehlt er, heisst das Spiel auch englisch so.",
   "_bilder": "titelbild = /thumb/<id>, symbol = /symbol/<id>, screens = Indizes fuer /screen/<id>/<n>. ⚠ Nur was hier freigegeben ist, kommt ins Bild. Anigosha (8): Titelbild und Screenshot 0 zeigen Anime-Figuren (darunter ein kleines Bild einer bekannten Serienfigur) — Takedown-Risiko wie bei Anigoshas eigenem Kanal, deshalb nur Symbol und Screenshots 1 und 2.",
   "_entwickler": "70 % der Werbeeinnahmen an die Entwickler: steht so auf https://wellapps.app (Startseite, Block „Für Entwickler\") und auf /ueber; COMMISSION_PCT = 30 in plattform/wrangler.toml.",
   "spiele": [
@@ -18,7 +19,7 @@
       "titelbild": true, "screens": [0, 1]
     },
     {
-      "id": 4, "titel": "Weltgeschichte", "kategorie": "Quiz & Wissen", "emoji": "🧠",
+      "id": 4, "titel": "Weltgeschichte", "titel_en": "World History", "kategorie": "Quiz & Wissen", "emoji": "🧠",
       "satz": "Die ganze Geschichte der Menschheit zum Entdecken und Mitraten.",
       "fakten": ["25 Epochen", "über 600 Ereignisse", "1.300 Quizfragen"],
       "hashtags": ["geschichte", "quiz", "wissen"],

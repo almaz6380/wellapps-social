@@ -43,10 +43,18 @@ export async function liveBrowser() {
   return chromium.launch(opt);
 }
 
-export async function liveKontext(br, { touch = false, dsf = DSF } = {}) {
+/**
+ * Browser-Kontext fuer ein Spiel. `sprache` 'de' (Standard) oder 'en': Die Spiele
+ * lesen die Sprache aus navigator.language / Accept-Language (die gesetzte
+ * locale) und speichern im frischen Profil noch keine eigene Wahl — mit 'en'
+ * zeigen alle Clip-Spiele englische Oberflaechen (Stand 08.12.2026).
+ */
+export async function liveKontext(br, { touch = false, dsf = DSF, sprache = 'de' } = {}) {
   const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
+  const en = sprache === 'en';
   return br.newContext({
-    viewport: VIEW, deviceScaleFactor: dsf, locale: 'de-DE', timezoneId: 'Europe/Vienna',
+    viewport: VIEW, deviceScaleFactor: dsf,
+    locale: en ? 'en-US' : 'de-DE', timezoneId: en ? 'Europe/London' : 'Europe/Vienna',
     isMobile: touch, hasTouch: touch,
     // Nur hinter dem Proxy der Arbeitsumgebung noetig (eigene CA); im Runner aus.
     ignoreHTTPSErrors: Boolean(proxy),

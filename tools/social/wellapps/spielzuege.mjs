@@ -18,13 +18,33 @@
 
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** Klickt den ersten sichtbaren Treffer, ohne zu werfen. */
+/**
+ * Klickt den ersten sichtbaren Treffer, ohne zu werfen. `selektor` ist ein
+ * CSS-Selektor oder ein RegExp fuer den Text eines Knopfs.
+ */
 async function tippe(seite, selektor, { timeout = 2500 } = {}) {
   try {
-    await seite.locator(selektor).first().click({ timeout });
+    await knopf(seite, selektor).click({ timeout });
     return true;
   } catch { return false; }
 }
+
+// ⚠ SPRACHE: Die Spiele richten sich nach der Browsersprache (navigator.language);
+// mit `liveKontext(…, { sprache: 'en' })` zeigen alle sechs Clip-Spiele englische
+// Oberflaechen (geprueft 08.12.2026). Knoepfe deshalb NIE ueber einen einzelnen
+// deutschen Text suchen — ueber Selektoren oder diese Muster mit DE und EN.
+const K = {
+  spielen: /^\s*(Spielen|Play)\b/i,
+  start: /Spiel starten|Start game/i,
+  skip: /Überspringen|Skip/i,
+  weiter: /Weiter|Nächst|Next|Continue/i,
+  mischen: /Mischen|Shuffle/i,
+  ersteLuft: /Erste Luft|First Breath/i,
+  nochmal: /Nochmal|Weiter|Revanche|Again|Retry|Rematch|Continue|Next/i,
+};
+const knopf = (seite, sel) => (sel instanceof RegExp
+  ? seite.locator('button').filter({ hasText: sel }).first()
+  : seite.locator(sel).first());
 
 // --- 2 FixTheMix: Wassersortieren mit Loeser ----------------------------------------
 // Liest die Glaeser aus dem DOM (Schichten = Kinder von .saft-saeule, Farbe =
@@ -96,7 +116,7 @@ async function fixthemixZuege(seite, laeuft) {
     if (process.env.ZUEGE_DEBUG) console.log('glaeser', JSON.stringify(roh.map((g) => g.map((x) => Math.round(x.h)))), 'plan', JSON.stringify(plan));
     if (!plan || !plan.length) {
       // geloest (oder unloesbar gelesen): weiter zum naechsten Level
-      const weiter = await tippe(seite, 'button:has-text("Weiter"), button:has-text("Nächstes")', { timeout: 800 });
+      const weiter = await tippe(seite, K.weiter, { timeout: 800 });
       await pause(weiter ? 900 : 300);
       continue;
     }
@@ -127,8 +147,8 @@ async function mahjongZuege(seite, laeuft) {
   while (laeuft()) {
     const paar = await mahjongPaar(seite);
     if (!paar) {
-      if (!await tippe(seite, 'button:has-text("Weiter"), button:has-text("Nächstes")', { timeout: 600 })) {
-        await tippe(seite, 'button:has-text("Mischen")', { timeout: 600 });
+      if (!await tippe(seite, K.weiter, { timeout: 600 })) {
+        await tippe(seite, K.mischen, { timeout: 600 });
       }
       await pause(500);
       continue;
@@ -142,13 +162,13 @@ async function mahjongZuege(seite, laeuft) {
 }
 
 // --- 4 Weltgeschichte: Quiz, meist richtig beantwortet ------------------------------------
-// Die richtige Antwort steht in /data/de/quiz.json (gleiche Herkunft). Die Seite
+// Die richtige Antwort steht in /data/<sprache>/quiz.json (gleiche Herkunft). Die Seite
 // mischt die Antworten — deshalb wird ueber den TEXT der Antwort gesucht, nicht
 // ueber ihren Platz.
 async function quizZuege(seite, laeuft, zufall, fehlerQuote = 0.12) {
   while (laeuft()) {
     const frage = await seite.evaluate(async () => {
-      window.__quiz ??= await (await fetch('/data/de/quiz.json')).json();
+      window.__quiz ??= await (await fetch(`/data/${(document.documentElement.lang || 'de').slice(0, 2)}/quiz.json`)).json();
       const text = document.querySelector('.quiz-question')?.textContent?.trim();
       const knoepfe = [...document.querySelectorAll('.quiz-choice')];
       const offen = knoepfe.length > 0 && !document.querySelector('.quiz-choice.correct, .quiz-choice.wrong');
@@ -190,7 +210,7 @@ async function wattenZuege(seite, laeuft, zufall) {
     }
     // Ansagen (Schlag, Trumpf) und Zwischenstaende: den ersten Vorschlag nehmen.
     const knopf = await seite.evaluate(() => {
-      const aus = /Menü|Tipp|Regeln|Statistik|Erfolge|Einstellungen|Überspringen|^$/;
+      const aus = /Menü|Tipp|Regeln|Statistik|Erfolge|Einstellungen|Überspringen|Menu|Hint|Rules|Statistics|Awards|Settings|Skip|^$/;
       const b = [...document.querySelectorAll('button')].filter((x) => x.getClientRects().length
         && !x.disabled && !aus.test(x.innerText.trim()) && x.getBoundingClientRect().top > 250);
       return b.length ? b[0].innerText.trim() : null;
@@ -241,7 +261,7 @@ export const ZUEGE = {
   2: {
     async spielen({ seite, schnitt }) {
       await seite.goto('https://g2.wellapps.app/', { waitUntil: 'load', timeout: 30_000 });
-      await seite.locator('button', { hasText: 'Spielen' }).first().click({ timeout: 10_000 });
+      await knopf(seite, K.spielen).click({ timeout: 10_000 });
       await seite.locator('button.glas').first().waitFor({ timeout: 10_000 });
       await pause(800);
       await schnitt(3.4, (l) => fixthemixZuege(seite, l));
@@ -253,8 +273,8 @@ export const ZUEGE = {
     async spielen({ seite, schnitt, zufall }) {
       await seite.goto('https://g3.wellapps.app/', { waitUntil: 'load', timeout: 30_000 });
       // Voreinstellung: Tiroler Watten zu viert, Partner gegenueber, mittlerer Computer.
-      await seite.locator('button', { hasText: 'Spiel starten' }).first().click({ timeout: 10_000 });
-      await tippe(seite, 'button:has-text("Überspringen")', { timeout: 4000 });
+      await knopf(seite, K.start).click({ timeout: 10_000 });
+      await tippe(seite, K.skip, { timeout: 4000 });
       await pause(1200);
       // erste Ansage nicht im Bild — der Film beginnt mit Karten auf dem Tisch
       await wattenZuege(seite, (() => { const e = Date.now() + 2500; return () => Date.now() < e; })(), zufall);
@@ -271,7 +291,10 @@ export const ZUEGE = {
       await seite.goto('https://g4.wellapps.app/#/quiz/gemischt', { waitUntil: 'load', timeout: 30_000 });
       await seite.locator('.quiz-choice').first().waitFor({ timeout: 15_000 });
       // Fragen-Datei (~0,6 MB) VOR dem ersten Schnitt laden, sonst steht er still.
-      await seite.evaluate(async () => { window.__quiz ??= await (await fetch('/data/de/quiz.json')).json(); });
+      // Sprache der Seite (de/en) bestimmt die Datei — dieselbe, die das Spiel selbst laedt.
+      await seite.evaluate(async () => {
+        window.__quiz ??= await (await fetch(`/data/${(document.documentElement.lang || 'de').slice(0, 2)}/quiz.json`)).json();
+      });
       await pause(400);
       await schnitt(3.6, (l) => quizZuege(seite, l, zufall, 0)); // Auftakt immer richtig
       await schnitt(3.4, (l) => quizZuege(seite, l, zufall));
@@ -303,7 +326,7 @@ export const ZUEGE = {
         await seite.mouse.up();
       };
       const start = async () => {
-        await seite.locator('button', { hasText: 'Erste Luft' }).first().click({ timeout: 10_000 });
+        await knopf(seite, K.ersteLuft).click({ timeout: 10_000 });
         await pause(1500);
       };
       await start();
@@ -311,7 +334,7 @@ export const ZUEGE = {
       await schnitt(3.0, () => flug([[300, 200], [216, 2600]]));
       await pause(1500);
       // Neuer Anlauf fuer den dritten Schnitt (gleich ob geplatzt oder geschafft)
-      await tippe(seite, 'button:has-text("Nochmal"), button:has-text("Weiter")', { timeout: 3000 });
+      await tippe(seite, K.nochmal, { timeout: 3000 });
       await pause(1500);
       await schnitt(3.2, () => flug([[216, 1700], [300, 1300]]));
     },
@@ -330,7 +353,7 @@ export const ZUEGE = {
       // Nach einem Sturz neu starten, damit der naechste Schnitt wieder Fahrt zeigt.
       const weiter = async () => {
         await pause(1200);
-        if (await tippe(seite, 'button:has-text("Nochmal"), button:has-text("NOCHMAL")', { timeout: 600 })) await pause(3000);
+        if (await tippe(seite, K.nochmal, { timeout: 600 })) await pause(3000);
       };
       await schnitt(3.4, (l) => tasten(seite, l, zufall, { extra: ['ArrowUp'] }));
       await weiter();
@@ -350,7 +373,7 @@ export const ZUEGE = {
       await schnitt(3.4, runde);
       await schnitt(3.2, runde);
       await pause(600);
-      await tippe(seite, 'button:has-text("Nochmal"), button:has-text("Weiter"), button:has-text("Revanche")', { timeout: 1000 });
+      await tippe(seite, K.nochmal, { timeout: 1000 });
       await schnitt(3.2, runde);
     },
   },

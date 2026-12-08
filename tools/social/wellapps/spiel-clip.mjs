@@ -26,7 +26,7 @@ import { spawn } from 'node:child_process';
 import { FFMPEG, videoSenke } from '../../reels/encode.mjs';
 import {
   F, SEITE, SPIELE, argumente, bildUrl, logoUrl, esc, schriftCss, browser,
-  nichtsAbgeschnitten, beiblatt, tags, spielName,
+  nichtsAbgeschnitten, beiblatt, tags, spielName, inSprache,
 } from './gemeinsam.mjs';
 import { liveBrowser, liveKontext, screencast, fensterAlsVideo, VIEW } from './aufnahme.mjs';
 import { ZUEGE, CLIP_SPIELE } from './spielzuege.mjs';
@@ -46,6 +46,15 @@ const ENDE = 3.2;
 const ENDE_BLENDE = 0.4;
 
 const { seed, out, name, spielId } = argumente();
+// `--sprache en`: Spiele werden auf Englisch gespielt (locale en-US), Overlay,
+// Endkarte und Caption englisch, Link auf wellapps.app/en/spiel/<id>.
+// Ohne Angabe Deutsch — so ruft der Tageslauf das Format auf.
+const _si = process.argv.indexOf('--sprache');
+const SPRACHE = _si !== -1 && process.argv[_si + 1] === 'en' ? 'en' : 'de';
+const EN = SPRACHE === 'en';
+const T = EN
+  ? { frei: 'Free in your browser', mehr: 'and more<br>free to play in your browser', ohne: 'No download · No sign-up' }
+  : { frei: 'Kostenlos im Browser', mehr: 'und mehr<br>kostenlos im Browser spielen', ohne: 'Ohne Download · Ohne Anmeldung' };
 const format = 'spiel-clip';
 
 function zufallAus(s) {
@@ -66,7 +75,7 @@ async function aufnehmen(id, tmp) {
   const z = ZUEGE[id];
   const br = await liveBrowser();
   try {
-    const ctx = await liveKontext(br, { dsf: z.dsf });
+    const ctx = await liveKontext(br, { dsf: z.dsf, sprache: SPRACHE });
     if (z.vorher) {
       await ctx.addInitScript((v) => {
         try { for (const [k, w] of Object.entries(v)) localStorage.setItem(k, w); } catch {}
@@ -112,7 +121,7 @@ function grundHtml(s, symbol) {
     <img src="${symbol}" style="width:140px;height:140px;border-radius:34px;flex-shrink:0;box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 30px rgba(56,225,255,.3)">
     <div style="min-width:0;flex:1">
       <div class="passt" style="font-size:${s.titel.length > 12 ? 64 : 72}px;font-weight:800;white-space:nowrap;overflow:hidden">${esc(s.titel)}</div>
-      <div class="passt" style="font-size:40px;font-weight:700;color:${F.akzent};white-space:nowrap;overflow:hidden">Kostenlos im Browser</div>
+      <div class="passt" style="font-size:40px;font-weight:700;color:${F.akzent};white-space:nowrap;overflow:hidden">${T.frei}</div>
     </div>
     <img src="${logoUrl()}" style="width:84px;height:84px;border-radius:22px;flex-shrink:0;opacity:.95">
   </div>
@@ -133,7 +142,7 @@ function titelHtml(s, symbol) {
     <img src="${symbol}" style="width:120px;height:120px;border-radius:30px">
     <div class="passt" style="width:100%;font-size:${s.titel.length > 12 ? 76 : 86}px;font-weight:800;white-space:nowrap;overflow:hidden">${esc(s.titel)}</div>
     <div style="padding:14px 30px;border-radius:999px;font-size:38px;font-weight:800;color:${F.aufAkzent};
-      background:linear-gradient(135deg,${F.akzent},${F.blau})">Kostenlos im Browser</div>
+      background:linear-gradient(135deg,${F.akzent},${F.blau})">${T.frei}</div>
   </div>`;
 }
 
@@ -142,8 +151,8 @@ function endeHtml(s) {
   <div id="ende" style="position:absolute;left:0;right:0;top:430px;display:flex;flex-direction:column;align-items:center;gap:44px;text-align:center">
     <img src="${logoUrl()}" style="width:260px;height:260px;border-radius:60px;box-shadow:0 0 80px rgba(56,225,255,.45)">
     <div style="font-size:96px;font-weight:800">WELL<span class="verlauf">apps</span></div>
-    <div class="passt" style="font-size:52px;font-weight:700;padding:0 80px">${esc(s.titel)} und mehr<br>kostenlos im Browser spielen</div>
-    <div style="font-size:40px;color:${F.leise}">Ohne Download · Ohne Anmeldung</div>
+    <div class="passt" style="font-size:52px;font-weight:700;padding:0 80px">${esc(s.titel)} ${T.mehr}</div>
+    <div style="font-size:40px;color:${F.leise}">${T.ohne}</div>
     <div id="pille" style="margin-top:30px;padding:28px 56px;border-radius:999px;font-size:62px;font-weight:800;color:${F.aufAkzent};
       background:linear-gradient(135deg,${F.akzent},${F.blau})">${esc(DOMAIN)}</div>
   </div>`;
@@ -292,7 +301,7 @@ try {
     const id = CLIP_SPIELE[(start + i) % n];
     try {
       segmente = await aufnehmen(id, tmp);
-      s = SPIELE.find((x) => x.id === id);
+      s = inSprache(SPIELE.find((x) => x.id === id), SPRACHE);
     } catch (e) {
       fehler.push(`Spiel ${id}: ${e.message.split('\n')[0]}`);
       console.warn(`   ⚠ Spiel ${id} geht nicht (${e.message.split('\n')[0]}) — nehme das naechste`);
@@ -313,13 +322,19 @@ try {
   if (groesse < 300_000) throw new Error(`${ziel} ist nur ${groesse} Byte groß — kein Video.`);
 
   beiblatt({
-    ordner: out, name, format, seed,
-    caption: `${spielName(s)} – so spielt es sich ${s.emoji ?? '🎮'}\n\n${s.satz}\n\n`
+    ordner: out, name, format, seed, sprache: SPRACHE,
+    // ⚠ Englisch ohne Spielbeschreibung: spiele.json hat Satz und Fakten nur auf
+    // Deutsch, und erfunden wird nichts.
+    caption: EN
+      ? `${s.titel} – real gameplay, right in your browser ${s.emoji ?? '🎮'}\n\n`
+        + 'Free, no download, no sign-up – on your phone and on PC.\n\nWould you give it a try?\n\n'
+        + tags('freegames', 'gameplay', 'mobilegames').replace('#browserspiele', '#browsergames')
+      : `${spielName(s)} – so spielt es sich ${s.emoji ?? '🎮'}\n\n${s.satz}\n\n`
       + `${s.fakten.map((x) => `✓ ${x}`).join('\n')}\n\n`
       + 'Echte Spielszenen, direkt im Browser gespielt – kostenlos, ohne Download, ohne Anmeldung. '
       + 'Auf dem Handy und am PC.\n\n'
       + tags(...s.hashtags, 'gameplay'),
-    link: `Hier spielen: ${DOMAIN}/spiel/${s.id}`,
+    link: EN ? `Play here: ${DOMAIN}/en/spiel/${s.id}` : `Hier spielen: ${DOMAIN}/spiel/${s.id}`,
     herkunft: `spielaufnahme (echte Spielszenen, live gespielt und aufgenommen auf g${s.id}.${DOMAIN} — `
       + `eigene Plattform; dazu Symbol und Logo von ${DOMAIN}; keine KI-Menschen, kein Plättchen)`,
     ton: ton.datei

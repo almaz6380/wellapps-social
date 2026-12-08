@@ -31,7 +31,7 @@ import { spawn } from 'node:child_process';
 import { FFMPEG, videoSenke } from '../../reels/encode.mjs';
 import {
   F, SEITE, SPIELE, argumente, bildUrl, logoUrl, esc, schriftCss, browser,
-  nichtsAbgeschnitten, beiblatt, tags,
+  nichtsAbgeschnitten, beiblatt, tags, inSprache,
 } from './gemeinsam.mjs';
 import { liveBrowser, liveKontext, screencast, fensterAlsVideo } from './aufnahme.mjs';
 import { ZUEGE, CLIP_SPIELE } from './spielzuege.mjs';
@@ -174,7 +174,7 @@ async function aufnehmen(tmp) {
       const z = ZUEGE[id];
       let ctx = null;
       try {
-        ctx = await liveKontext(br, { dsf: z.dsf });
+        ctx = await liveKontext(br, { dsf: z.dsf, sprache: EN ? 'en' : 'de' });
         if (z.vorher) {
           await ctx.addInitScript((v) => {
             try { for (const [k, w] of Object.entries(v)) localStorage.setItem(k, w); } catch {}
@@ -234,9 +234,10 @@ body{font-family:Outfit,sans-serif;color:${F.text};position:relative}
 .passt{line-height:1.25}
 `;
 
-// Sprache: `--sprache en` (Josef, 07.12.2026: englische Fassung). Nur Texte und Caption — die
-// Spiele werden weiter auf Deutsch gespielt, weil die Spielskripte (spielzuege.mjs) deutsche
-// Knopftexte anklicken; mit en-US fielen 3 von 6 Spielen aus.
+// Sprache: `--sprache en` (Josef, 07.12.2026: englische Fassung). Texte, Caption UND die
+// Aufnahme: Die Spiele laufen dann mit locale en-US und zeigen englische Oberflaechen
+// (Josef, 08.12.2026: „Wieso verwendest du die apps nicht einfach auf englisch …?“).
+// Die Spielskripte finden ihre Knoepfe sprachunabhaengig (spielzuege.mjs → K).
 const _si = process.argv.indexOf('--sprache');
 const EN = _si !== -1 && process.argv[_si + 1] === 'en';
 const T = EN
@@ -303,7 +304,7 @@ async function grafik({ szenen, takt, tmp }) {
     };
     d.schnitte = [];
     for (const [i, sz] of szenen.entries()) {
-      const s = SPIELE.find((x) => x.id === sz.id);
+      const s = inSprache(SPIELE.find((x) => x.id === sz.id), EN ? 'en' : 'de');
       await setze(schnittHtml(i, szenen.length, s, symbole[sz.id]), `schnitt ${i}`);
       const p = join(tmp, `text${i}.png`);
       await seite.screenshot({ path: p, omitBackground: true });
@@ -424,9 +425,9 @@ try {
   const groesse = statSync(ziel).size;
   if (groesse < 500_000) throw new Error(`${ziel} ist nur ${groesse} Byte groß — kein Video.`);
 
-  const gezeigt = szenen.map((sz) => SPIELE.find((x) => x.id === sz.id).titel);
+  const gezeigt = szenen.map((sz) => inSprache(SPIELE.find((x) => x.id === sz.id), EN ? 'en' : 'de').titel);
   beiblatt({
-    ordner: out, name, format, seed,
+    ordner: out, name, format, seed, sprache: EN ? 'en' : 'de',
     caption: EN
       ? '1 site. Tons of games. 🎮\n\n'
         + `${gezeigt.join(', ')} and more. Everything right in your browser: free, no download, `

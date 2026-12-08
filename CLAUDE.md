@@ -173,6 +173,12 @@ entwickelt auf einem Feature-Zweig). Josef hat die Aufnahme freigegeben.
   „Ohne Download“ / „Handy & PC“ → Kachelwand „Alles auf einer Seite.“ mit allen Symbolen aus `spiele.json` →
   Endkarte „Jetzt spielen!“ + wellapps.app. ~18 s, −14 LUFS, `Tonquelle: eigen`. **Keine Spielezahl im Bild**
   (8 online, 7 im Spot). Vorschau: `post-reel.mjs --format spiel-mix --seed 2 --out /tmp/x` (~1,5 min).
+- **Englisch (`--sprache en`, seit 08.12.2026)** bei `spiel-clip` und `spiel-mix`: Auch die AUFNAHME ist englisch —
+  `liveKontext(…, { sprache: 'en' })` setzt locale en-US, und alle Clip-Spiele richten sich nach der Browsersprache
+  (frisches Profil, keine gespeicherte Wahl). Knöpfe sucht `spielzuege.mjs` deshalb über Selektoren oder die
+  DE/EN-Muster in `K` (nie über einen einzelnen deutschen Text); das Quiz lädt `/data/<lang der Seite>/quiz.json`.
+  Englische Caption ohne Spielbeschreibung (spiele.json hat Satz/Fakten nur deutsch), Link `wellapps.app/en/spiel/<id>`.
+  Ohne `--sprache` bleibt alles deutsch — so läuft der Tageslauf.
 - **Vorschau lokal:** `node tools/social/wellapps/post-bild.mjs --format spiel-des-tages --spiel 7 --out /tmp/x`
   bzw. `post-reel.mjs --format spiel-reel`. Echter Lauf nur auf Josefs Wort: „Social-Tageslauf“ mit
   `apps: wellapps`, erst `modus: trocken`.

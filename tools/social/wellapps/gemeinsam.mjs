@@ -140,10 +140,10 @@ export async function nichtsAbgeschnitten(seite, kennung) {
 // Dasselbe Format wie die uebrigen Generatoren (Kopf, CAPTION, LINK, VOR DEM
 // POSTEN). ⚠ Die Rubrik nach der Caption ist eine GRENZE fuer captionAus(),
 // kein Zierrat — ohne sie liefe die Caption bis ans Dateiende.
-export function beiblatt({ ordner, name, format, seed, caption, link, herkunft, ton }) {
+export function beiblatt({ ordner, name, format, seed, caption, link, herkunft, ton, sprache = 'de' }) {
   const zeilen = [
     name, '='.repeat(name.length), '',
-    `Marke: WELLapps   Format: ${format}   Sprache: DE   Seed: ${seed}`,
+    `Marke: WELLapps   Format: ${format}   Sprache: ${sprache.toUpperCase()}   Seed: ${seed}`,
     '',
     '── CAPTION ZUM KOPIEREN ──────────────────────────────',
     '',
@@ -166,5 +166,8 @@ export const HERKUNFT_SPIEL = (ids) => 'spielbilder (Titelbild, Symbol und Scree
 
 /** Die Hashtag-Zeile: Marke zuerst, dann Nische, dann das Spiel. Gekuerzt wird zentral. */
 export const tags = (...extra) => ['#wellapps', '#browserspiele', ...extra.map((t) => `#${t}`)].join(' ');
+
+/** Das Spiel in der gewuenschten Sprache: englisch mit `titel_en`, falls das Spiel einen hat. */
+export const inSprache = (s, sprache) => (sprache === 'en' && s.titel_en ? { ...s, titel: s.titel_en } : s);
 
 export const spielName = (s) => (s.untertitel ? `${s.titel} – ${s.untertitel}` : s.titel);
