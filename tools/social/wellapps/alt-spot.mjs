@@ -108,7 +108,8 @@ function endeHtml() {
   <div id="ende" style="position:absolute;left:0;right:0;top:360px;display:flex;flex-direction:column;align-items:center;gap:40px;text-align:center">
     <img src="${logoUrl()}" style="width:280px;height:280px;border-radius:64px;box-shadow:0 0 90px rgba(56,225,255,.5)">
     <div style="font-size:104px;font-weight:800">WELL<span class="verlauf">apps</span></div>
-    <div class="passt" style="font-size:64px;font-weight:700;white-space:nowrap">${esc(spiel.titel)} <span style="color:${F.leise}">${T.mehr}</span></div>
+    <div class="passt" style="font-size:64px;font-weight:700;white-space:nowrap;margin-bottom:-30px">${esc(spiel.titel)}</div>
+    <div class="passt" style="font-size:56px;font-weight:700;white-space:nowrap;color:${F.leise}">${T.mehr}</div>
     <div class="passt" style="font-size:92px;font-weight:900;white-space:nowrap">${T.jetzt}</div>
     <div id="pille" style="margin-top:10px;padding:30px 64px;border-radius:999px;font-size:72px;font-weight:800;color:${F.aufAkzent};
       background:linear-gradient(135deg,${F.akzent},${F.blau})">${esc(DOMAIN)}</div>
