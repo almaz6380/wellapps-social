@@ -3,6 +3,7 @@
 //   CHROMIUM_PFAD=/opt/pw-browsers/chromium node tools/social/kanal/assets.mjs --marke swaply
 //   node tools/social/kanal/assets.mjs --marke swaply --sprache en
 //   node tools/social/kanal/assets.mjs --marke swaply --raster    (Beschnittrahmen)
+//   node tools/social/kanal/assets.mjs --marke swaply --sprache en --nur-texte  (nur bios-*.md, ohne Browser)
 //
 // Muster: mypeak/scripts/kanal-assets.mjs, aber MARKENGESTEUERT — die Daten
 // stehen in marken.json, nicht im Code. So kommen Mahjong und Anigosha ohne
@@ -22,7 +23,6 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const WURZEL = join(HIER, '..', '..', '..');
@@ -31,6 +31,7 @@ const arg = (n, s) => { const i = process.argv.indexOf(`--${n}`); return i === -
 const MARKE = arg('marke', null);
 const LANG = arg('sprache', 'de');
 const RASTER = process.argv.includes('--raster');
+const NUR_TEXTE = process.argv.includes('--nur-texte');
 
 const MARKEN = JSON.parse(readFileSync(join(HIER, 'marken.json'), 'utf8'));
 const M = MARKEN[MARKE];
@@ -50,6 +51,30 @@ const OUT = join(WURZEL, arg('out', `tools/social/kanal/fertig/${MARKE}`));
 const zeichen = (s) => [...String(s)].length;
 const GRENZEN = { tiktok: 80, instagram: 150, facebook: 101 };
 
+// --- Impressum und Datenschutz (Pflicht seit 09.12.2026) --------------------
+// Ein Social-Profil, das fuer ein Unternehmen wirbt, braucht ein leicht
+// erkennbares, unmittelbar erreichbares Impressum (§ 5 ECG, § 25 MedienG) und
+// einen Weg zu den Datenschutzhinweisen fuer die Seite selbst (Art. 13 DSGVO,
+// bei Facebook-Seiten gemeinsame Verantwortung mit Meta). Die Adressen stehen
+// EINMAL in marken.json (`_recht`), nicht in jeder Marke.
+const RECHT = MARKEN._recht;
+const ohneSchema = (u) => u.replace(/^https?:\/\//, '');
+const IMPRESSUM_ZEILE = {
+  de: `Impressum: ${ohneSchema(RECHT.impressum)}`,
+  en: `Imprint: ${ohneSchema(RECHT.impressum)}`,
+};
+// Die Zeile kommt in die Bio, WO SIE PASST. Passt sie nicht, bleibt die Bio
+// unveraendert, und das Impressum laeuft ueber einen eigenen Profil-Link bzw.
+// die Link-in-Bio-Seite (siehe bios-*.md). Nie die Bio kuerzen, um Platz zu
+// schaffen — das waere eine Entscheidung ueber Werbetext, keine Pflicht.
+const TRENNER = { tiktok: ' · ', instagram: '\n', facebook: ' · ' };
+function mitImpressum(kanal, text, sprache) {
+  const zeile = IMPRESSUM_ZEILE[sprache] ?? IMPRESSUM_ZEILE.en;
+  const trenner = kanal !== 'instagram' && /[.!?]$/.test(text) ? ' ' : TRENNER[kanal];
+  const kandidat = `${text}${trenner}${zeile}`;
+  return zeichen(kandidat) <= GRENZEN[kanal] ? kandidat : text;
+}
+
 // ⚠ Harte Grenzen. Ein Text darueber wird von der Plattform ohne Vorwarnung
 // abgeschnitten, meist mitten im wichtigsten Wort. Deshalb bricht der Lauf ab,
 // BEVOR er zehn Minuten lang Bilder rendert.
@@ -57,7 +82,8 @@ const bioBericht = [];
 for (const [sprache, satz] of Object.entries(M.bios)) {
   for (const [kanal, grenze] of Object.entries(GRENZEN)) {
     const n = zeichen(satz[kanal]);
-    bioBericht.push({ sprache, kanal, n, grenze, ok: n <= grenze });
+    const impressum = mitImpressum(kanal, satz[kanal], sprache) !== satz[kanal];
+    bioBericht.push({ sprache, kanal, n, grenze, ok: n <= grenze, impressum });
     if (n > grenze) {
       throw new Error(`Bio ${sprache}/${kanal} ist ${n} Zeichen lang, erlaubt sind ${grenze}.\n  „${satz[kanal]}"`);
     }
@@ -242,11 +268,13 @@ const AUFTRAEGE = [
 ];
 
 mkdirSync(OUT, { recursive: true });
-const browser = await chromium.launch(
+// --nur-texte: Bios ohne Browser neu schreiben. Dafuer wird playwright erst
+// hier geladen — sonst braucht schon eine Textaenderung ein Chromium.
+const browser = NUR_TEXTE ? null : await (await import('playwright')).chromium.launch(
   process.env.CHROMIUM_PFAD ? { executablePath: process.env.CHROMIUM_PFAD } : {},
 );
 
-for (const a of AUFTRAEGE) {
+for (const a of NUR_TEXTE ? [] : AUFTRAEGE) {
   const datei = `${MARKE}-${a.name}${a.sprachneutral ? '' : `-${LANG}`}${RASTER ? '-raster' : ''}.png`;
   const seite = await browser.newPage({ viewport: { width: a.b, height: a.h }, deviceScaleFactor: 1 });
   await seite.setContent(a.html(), { waitUntil: 'load' });
@@ -257,21 +285,25 @@ for (const a of AUFTRAEGE) {
   await seite.close();
   console.log(`  ✓ ${datei.padEnd(34)} ${a.b}×${a.h}`);
 }
-await browser.close();
+await browser?.close();
 
 if (!RASTER) {
-  const z = (k) => `${zeichen(M.bios[LANG][k])} von ${GRENZEN[k]} Zeichen`;
+  const bio = (k) => mitImpressum(k, M.bios[LANG][k], LANG);
+  const z = (k) => `${zeichen(bio(k))} von ${GRENZEN[k]} Zeichen`
+    + (bio(k) !== M.bios[LANG][k] ? ', mit Impressum-Zeile' : ', Impressum-Zeile passt nicht — Profil-Link nehmen');
+  const APPS = JSON.parse(readFileSync(join(HIER, '..', 'apps.json'), 'utf8'));
+  const linkInBio = APPS[MARKE]?.linkInBio ?? '(Link-in-Bio-Seite der App)';
   writeFileSync(join(OUT, `bios-${LANG}.md`), `# ${M.name} — Profiltexte (${LANG.toUpperCase()})
 
 Erzeugt von \`tools/social/kanal/assets.mjs\`. Zeichenzahlen maschinell geprueft;
 ein zu langer Text laesst den Lauf abbrechen, statt auf der Plattform
-abgeschnitten zu werden.
+abgeschnitten zu werden. Nur die Texte neu: \`--nur-texte\`.
 
 ## TikTok
 
 Bio (${z('tiktok')})
 
-    ${M.bios[LANG].tiktok}
+    ${bio('tiktok')}
 
 Profilbild: \`${MARKE}-avatar-1080.png\`
 Titelbild: **gibt es bei TikTok nicht.** Stattdessen
@@ -281,7 +313,7 @@ Titelbild: **gibt es bei TikTok nicht.** Stattdessen
 
 Bio (${z('instagram')})
 
-${M.bios[LANG].instagram.split('\n').map((l) => `    ${l}`).join('\n')}
+${bio('instagram').split('\n').map((l) => `    ${l}`).join('\n')}
 
 Profilbild: \`${MARKE}-avatar-1080.png\`
 Titelbild: **gibt es bei Instagram nicht.** Stattdessen die drei Kacheln
@@ -294,13 +326,30 @@ Raster neuestes-zuerst von links.
 
 Kurz-Bio (${z('facebook')})
 
-    ${M.bios[LANG].facebook}
+    ${bio('facebook')}
 
 Profilbild: \`${MARKE}-avatar-1080.png\`
 Titelbild: \`${MARKE}-fb-titelbild-${LANG}.png\` (1640×856)
 
 ⚠ Facebook beschneidet am Rechner anders als am Handy. Alles Wesentliche liegt
 in einer mittigen Zone von 1440×560; mit \`--raster\` nachpruefbar.
+
+## Impressum und Datenschutz (Pflicht, seit 09.12.2026)
+
+Jedes Profil braucht ein Impressum, das mit hoechstens zwei Klicks erreichbar
+und als „Impressum" erkennbar ist, und einen Link auf die Datenschutzhinweise
+fuer Social-Profile. Passt die Impressum-Zeile nicht in die Bio (siehe
+Zeichenzahl oben), uebernimmt das ein eigener Link:
+
+| Kanal | Wo | Eintrag |
+|---|---|---|
+| Instagram | Profil bearbeiten → Links → Externen Link hinzufuegen | Titel \`${LANG === 'de' ? 'Impressum' : 'Imprint'}\`, URL \`${RECHT.impressum}\` |
+| Instagram | dasselbe, zweiter Link | Titel \`${LANG === 'de' ? 'Datenschutz' : 'Privacy'}\`, URL \`${RECHT.socialDatenschutz}\` |
+| TikTok | nur ein Website-Feld | bleibt \`${linkInBio}\`; diese Seite muss Impressum und Datenschutz verlinken |
+| Facebook | Seite bearbeiten → Details/Info → Websites | \`${RECHT.impressum}\` und \`${RECHT.socialDatenschutz}\` als eigene Website-Eintraege |
+| Facebook | falls die Seite ein Feld „Impressum" anbietet | \`${RECHT.impressum}\` |
+
+Bei einem NEUEN Kanal gehoeren beide Links dazu, bevor der erste Beitrag erscheint.
 
 ## Was bewusst NICHT drinsteht
 
@@ -314,4 +363,4 @@ in einer mittigen Zone von 1440×560; mit \`--raster\` nachpruefbar.
 }
 
 console.log(`\n${AUFTRAEGE.length} Datei(en) in ${OUT}`);
-console.log(bioBericht.map((b) => `  ${b.ok ? '✓' : '✗'} Bio ${b.sprache}/${b.kanal}: ${b.n}/${b.grenze}`).join('\n'));
+console.log(bioBericht.map((b) => `  ${b.ok ? '✓' : '✗'} Bio ${b.sprache}/${b.kanal}: ${b.n}/${b.grenze}${b.impressum ? ' + Impressum' : ''}`).join('\n'));

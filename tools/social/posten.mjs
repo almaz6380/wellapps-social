@@ -43,7 +43,7 @@ import { fileURLToPath } from 'node:url';
 import { ladeApps } from './waehlen.mjs';
 import { bericht as geheimBericht, zugaenge } from './veroeffentlichen/geheimnisse.mjs';
 import { entwurfAnlegen } from './veroeffentlichen/facebook.mjs';
-import { inPosteingang, direktPosten, fotoPosten, kontoAuskunft, frischerToken }
+import { inPosteingang, direktPosten, fotoPosten, kontoAuskunft, frischerToken, kiInhalt }
   from './veroeffentlichen/tiktok.mjs';
 import { tiktokBildAdresse } from './veroeffentlichen/bildadresse.mjs';
 import { fotosInDenPosteingang } from './folien-video.mjs';
@@ -235,7 +235,9 @@ function tagesposten() {
         text: beschreibungBauen({ app, beiblatt, sprache }).trim(),
         // Nur zum Einsprechen — landet auf der Freigabe-Seite und in der
         // TikTok-Zusammenfassung, NIE in `text` (siehe sprechtextAus).
-        sprechtext: sprechtextAus(beiblatt) });
+        sprechtext: sprechtextAus(beiblatt),
+        // KI-Kennzeichnung fuer TikTok (`is_aigc`), aus der Medienherkunft.
+        ki: kiInhalt(beiblatt) });
     }
   }
   return raus;
@@ -736,7 +738,7 @@ for (const p of posten) {
         let diashowDatei = null;
         const r = istVideo
           ? (direkt
-            ? await direktPosten({ token, datei: p.medium, titel: p.text, trocken: !ECHT })
+            ? await direktPosten({ token, datei: p.medium, titel: p.text, ki: p.ki, trocken: !ECHT })
             : await inPosteingang({ token, datei: p.medium, trocken: !ECHT }))
           // ⚠ `text`, nicht `titel`: Bei Fotos ist `title` eine Ueberschrift
           // von 90 Zeichen, die Bildunterschrift gehoert nach `description`.
@@ -750,7 +752,7 @@ for (const p of posten) {
               rohUrls: fotoUrls,
               ziel: join(tmpdir(), `${basename(p.medium).replace(/\.[^.]+$/, '')}.mp4`),
               versuchFoto: () => fotoPosten({
-                token, bildUrls, text: p.text, direkt: false, trocken: !ECHT,
+                token, bildUrls, text: p.text, direkt: false, ki: p.ki, trocken: !ECHT,
               }),
               alsVideo: (datei) => inPosteingang({ token, datei }),
             });

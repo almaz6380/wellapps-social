@@ -1,5 +1,10 @@
 {
  "_hinweis": "Markendaten fuer den Kanal-Ausstatter. Je Marke Farben, Zeichen und Texte. FullRep hat seinen eigenen Generator in mypeak/scripts/kanal-assets.mjs (dort liegt sein Logo); wer will, kann ihn spaeter hierher ziehen.",
+ "_recht": {
+  "_hinweis": "Impressum und Datenschutzhinweise fuer Social-Profile (seit 09.12.2026). assets.mjs haengt die Impressum-Zeile an jede Bio, in die sie passt, und listet in bios-*.md die Profil-Links. Gilt fuer alle Marken.",
+  "impressum": "https://almaz6380.github.io/impressum.html",
+  "socialDatenschutz": "https://almaz6380.github.io/social-datenschutz.html"
+ },
  "swaply": {
   "name": "Swaply",
   "wortmarke": "Swaply",

@@ -53,6 +53,18 @@ const API = 'https://open.tiktokapis.com/v2';
  * aussieht. Deshalb meldet diese Funktion eine Rotation ausdruecklich zurueck
  * (`neuerRefresh`), statt sie zu verschlucken.
  */
+/**
+ * Ist ein Beitrag laut Beiblatt KI-erzeugt? Massgeblich ist die Zeile
+ * `- Medienherkunft: …` (dieselbe, die vorflug.mjs prueft). ki-menschen,
+ * ki-bild und ki-figur sind KI-Inhalte und werden bei TikTok als solche
+ * gekennzeichnet — unabhaengig vom AI-Plaettchen im Bild, das nur bei
+ * fotorealistischen Menschen Pflicht ist. Fehlt die Zeile, gilt: nicht KI.
+ */
+export function kiInhalt(beiblatt) {
+  const herkunft = String(beiblatt ?? '').match(/^- Medienherkunft:\s*(.+)$/m)?.[1]?.trim() ?? '';
+  return /^ki-(menschen|bild|figur)\b/.test(herkunft);
+}
+
 export async function frischerToken({ clientKey, clientSecret, refreshToken }) {
   const antwort = await fetch(`${API}/oauth/token/`, {
     method: 'POST',
@@ -120,7 +132,7 @@ export async function kontoAuskunft({ token }) {
  * Weg in posten.mjs auf einem Schalter, der erst nach der Freigabe umgelegt
  * wird.
  */
-export async function direktPosten({ token, datei, titel, wahl, trocken }) {
+export async function direktPosten({ token, datei, titel, wahl, ki = false, trocken }) {
   const { statSync, readFileSync } = await import('node:fs');
   const groesse = statSync(datei).size;
 
@@ -173,6 +185,11 @@ export async function direktPosten({ token, datei, titel, wahl, trocken }) {
         // ist bezahlte Partnerschaft, `brand_organic_type` die eigene Marke.
         brand_content_toggle: Boolean(wahl.fremdeMarke),
         brand_organic_type: Boolean(wahl.eigeneMarke),
+        // KI-Kennzeichnung (seit 09.12.2026). Laut TikToks Referenz
+        // „Direct Post" (Stand 25.11.2026) ein Feld in post_info: „Set to true
+        // if the video is AI generated content". `ki` kommt aus dem Beiblatt
+        // (Medienherkunft ki-menschen / ki-bild / ki-figur), siehe kiInhalt().
+        is_aigc: Boolean(ki),
       },
       source_info: {
         source: 'FILE_UPLOAD',
@@ -212,6 +229,12 @@ export async function direktPosten({ token, datei, titel, wahl, trocken }) {
  * Zwei Schritte: Upload-Adresse anfordern, dann die Datei dorthin schieben.
  * TikTok verlangt beim ersten Schritt die exakte Dateigroesse — sie muss mit
  * dem uebereinstimmen, was danach ankommt, sonst bricht der zweite Schritt ab.
+ *
+ * ⚠ KI-Kennzeichnung: Der Posteingang-Endpunkt fuer Videos kennt laut TikToks
+ * Referenz (Stand 25.11.2026) KEIN Feld `is_aigc` — nur Direktversand und
+ * Fotos. Ein KI-Video im Posteingang muss Josef beim Veroeffentlichen in der
+ * TikTok-App selbst kennzeichnen („KI-generierte Inhalte" in den Einstellungen
+ * des Beitrags). Das gilt auch fuer die Diashow-Fassung von Fotos.
  */
 export async function inPosteingang({ token, datei, trocken }) {
   const { statSync, readFileSync } = await import('node:fs');
@@ -356,10 +379,11 @@ export function ueberschrift(text, max = TITEL_MAX_FOTO) {
  * @param {string} [o.titel]     eigene Ueberschrift; sonst aus `text` gebildet
  * @param {object} [o.wahl]      nur bei `direkt`: Privatsphaere und Haekchen
  * @param {boolean} [o.direkt]   true = DIRECT_POST, false = Posteingang
+ * @param {boolean} [o.ki]       KI-erzeugt → `is_aigc: true` (siehe kiInhalt)
  * @param {boolean} [o.trocken]
  */
 export async function fotoPosten({
-  token, bildUrls, text, titel, wahl, direkt = false, trocken,
+  token, bildUrls, text, titel, wahl, direkt = false, ki = false, trocken,
 }) {
   const bilder = (bildUrls ?? []).filter(Boolean);
   if (!bilder.length) throw new Error('fotoPosten ohne Bildadresse.');
@@ -392,6 +416,11 @@ export async function fotoPosten({
       // Instagram und Facebook, wo Folie 1 den Beitrag anfuehrt.
       photo_cover_index: 0,
     },
+    // KI-Kennzeichnung (seit 09.12.2026). ⚠ Bei Fotos steht das Feld laut
+    // TikToks Referenz „Photo Post" (Stand 25.11.2026) OBEN im Rumpf, neben
+    // post_mode — nicht in post_info wie beim Video. Es gilt fuer beide
+    // Modi, auch fuer den Posteingang (MEDIA_UPLOAD).
+    is_aigc: Boolean(ki),
   };
 
   if (direkt) {

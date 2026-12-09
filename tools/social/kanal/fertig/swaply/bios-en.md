@@ -2,11 +2,11 @@
 
 Erzeugt von `tools/social/kanal/assets.mjs`. Zeichenzahlen maschinell geprueft;
 ein zu langer Text laesst den Lauf abbrechen, statt auf der Plattform
-abgeschnitten zu werden.
+abgeschnitten zu werden. Nur die Texte neu: `--nur-texte`.
 
 ## TikTok
 
-Bio (50 von 80 Zeichen)
+Bio (50 von 80 Zeichen, Impressum-Zeile passt nicht — Profil-Link nehmen)
 
     Swap bad habits for good ones 🔄 One swap at a time
 
@@ -16,11 +16,12 @@ Titelbild: **gibt es bei TikTok nicht.** Stattdessen
 
 ## Instagram
 
-Bio (91 von 150 Zeichen)
+Bio (135 von 150 Zeichen, mit Impressum-Zeile)
 
     Swaply – swap your bad habits for good ones.
     One swap at a time.
     Small steps, real change 🔄
+    Imprint: almaz6380.github.io/impressum.html
 
 Profilbild: `swaply-avatar-1080.png`
 Titelbild: **gibt es bei Instagram nicht.** Stattdessen die drei Kacheln
@@ -31,9 +32,9 @@ Raster neuestes-zuerst von links.
 
 ## Facebook
 
-Kurz-Bio (51 von 101 Zeichen)
+Kurz-Bio (95 von 101 Zeichen, mit Impressum-Zeile)
 
-    Swap bad habits for good ones — one swap at a time.
+    Swap bad habits for good ones — one swap at a time. Imprint: almaz6380.github.io/impressum.html
 
 Profilbild: `swaply-avatar-1080.png`
 Titelbild: `swaply-fb-titelbild-en.png` (1640×856)
@@ -41,9 +42,26 @@ Titelbild: `swaply-fb-titelbild-en.png` (1640×856)
 ⚠ Facebook beschneidet am Rechner anders als am Handy. Alles Wesentliche liegt
 in einer mittigen Zone von 1440×560; mit `--raster` nachpruefbar.
 
+## Impressum und Datenschutz (Pflicht, seit 09.12.2026)
+
+Jedes Profil braucht ein Impressum, das mit hoechstens zwei Klicks erreichbar
+und als „Impressum" erkennbar ist, und einen Link auf die Datenschutzhinweise
+fuer Social-Profile. Passt die Impressum-Zeile nicht in die Bio (siehe
+Zeichenzahl oben), uebernimmt das ein eigener Link:
+
+| Kanal | Wo | Eintrag |
+|---|---|---|
+| Instagram | Profil bearbeiten → Links → Externen Link hinzufuegen | Titel `Imprint`, URL `https://almaz6380.github.io/impressum.html` |
+| Instagram | dasselbe, zweiter Link | Titel `Privacy`, URL `https://almaz6380.github.io/social-datenschutz.html` |
+| TikTok | nur ein Website-Feld | bleibt `swaply.almaz6380.workers.dev/get`; diese Seite muss Impressum und Datenschutz verlinken |
+| Facebook | Seite bearbeiten → Details/Info → Websites | `https://almaz6380.github.io/impressum.html` und `https://almaz6380.github.io/social-datenschutz.html` als eigene Website-Eintraege |
+| Facebook | falls die Seite ein Feld „Impressum" anbietet | `https://almaz6380.github.io/impressum.html` |
+
+Bei einem NEUEN Kanal gehoeren beide Links dazu, bevor der erste Beitrag erscheint.
+
 ## Was bewusst NICHT drinsteht
 
-- **Keine Download-Badges.** Ob Swaply im Store steht, ist NICHT bestaetigt. Deshalb keine Download-Badges: Ein Badge fuer einen Store, in dem die App nicht liegt, ist schlimmer als gar keiner.
+- **Keine Download-Badges.** 
 - **Kein Preis**, solange „kostenlos" nicht gegen beide Stores geprueft ist.
 - **Keine Funktionsliste** im Facebook-Infotext: Ich kenne die App nicht aus
   eigener Anschauung. Was hier steht, beschreibt die Idee — die Funktionen

@@ -12,7 +12,7 @@
 // Entwurf im Posteingang, nichts anderes.
 
 import {
-  fotoPosten, ueberschrift, FOTO_MAX, TITEL_MAX_FOTO, TEXT_MAX_FOTO,
+  fotoPosten, ueberschrift, kiInhalt, FOTO_MAX, TITEL_MAX_FOTO, TEXT_MAX_FOTO,
 } from './veroeffentlichen/tiktok.mjs';
 
 let gut = 0;
@@ -182,6 +182,25 @@ const sechs = Array.from({ length: 6 }, (_, i) => url(i + 1));
   pruefe('Wort ohne Luecke wird hart geschnitten', eins.length === TITEL_MAX_FOTO,
     String(eins.length));
   pruefe('leerer Text ergibt leere Ueberschrift', ueberschrift('') === '', `„${ueberschrift('')}"`);
+}
+
+// --- KI-Kennzeichnung (is_aigc, seit 09.12.2026) ----------------------------
+{
+  const ohne = (await fotoPosten({ token: 'x', bildUrls: sechs, text: 'a', trocken: true })).rumpf;
+  pruefe('ohne ki: is_aigc false', ohne.is_aigc === false, String(ohne.is_aigc));
+  const mit = (await fotoPosten({
+    token: 'x', bildUrls: sechs, text: 'a', ki: true, trocken: true,
+  })).rumpf;
+  pruefe('ki: is_aigc true, oben im Rumpf (Photo Post)', mit.is_aigc === true, String(mit.is_aigc));
+  pruefe('is_aigc NICHT in post_info (dort kennt Photo Post es nicht)',
+    !('is_aigc' in mit.post_info), JSON.stringify(mit.post_info));
+  const bb = (h) => `Text\n\n- Medienherkunft: ${h}\n`;
+  pruefe('ki-menschen ist KI', kiInhalt(bb('ki-menschen (Wasserzeichen gesetzt)')) === true, 'false');
+  pruefe('ki-bild ist KI', kiInhalt(bb('ki-bild (KI-Clip ohne Menschen)')) === true, 'false');
+  pruefe('ki-figur ist KI', kiInhalt(bb('ki-figur (Swaply-Begleiter, Comic)')) === true, 'false');
+  pruefe('typografie ist nicht KI', kiInhalt(bb('typografie')) === false, 'true');
+  pruefe('echtes Foto ist nicht KI', kiInhalt(bb('echtes Foto')) === false, 'true');
+  pruefe('ohne Medienherkunft nicht KI', kiInhalt('nur Text') === false, 'true');
 }
 
 // --- Ergebnis ---------------------------------------------------------------

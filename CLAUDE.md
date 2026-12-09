@@ -1,5 +1,21 @@
 # CLAUDE.md — WELLapps Social (Social-Automatik für fünf Apps)
 
+## Datenschutz (09.12.2026)
+
+- **Claude liest keine Nutzerkommentare und keine Nachrichten der Social-Kanäle** — weder über
+  die Plattform-APIs noch über Metricool oder Screenshots. Wer kommentiert oder schreibt, ist eine
+  Person; Claude arbeitet über ein Konto ohne Auftragsverarbeitungsvertrag (Art. 28 DSGVO).
+- **Impressum-Link in jeder Bio ist Pflicht.** `tools/social/kanal/assets.mjs` hängt die Zeile
+  an jede Bio, in die sie passt, und listet in `bios-*.md` die Profil-Links (Impressum und
+  Datenschutzhinweise), wo sie nicht passt. Adressen stehen einmal in `kanal/marken.json` → `_recht`.
+  Nur die Texte neu: `node tools/social/kanal/assets.mjs --marke <m> --sprache <de|en> --nur-texte`.
+- **Bei jedem neuen Kanal** vor dem ersten Beitrag verlinken:
+  Impressum https://almaz6380.github.io/impressum.html und
+  Datenschutzhinweise für Social-Profile https://almaz6380.github.io/social-datenschutz.html.
+- KI-Beiträge (Medienherkunft `ki-menschen`, `ki-bild`, `ki-figur`) gehen zu TikTok mit
+  `is_aigc: true` (Fotos und Direktversand). Videos im Posteingang kennt die API dafür nicht —
+  dort kennzeichnet Josef beim Veröffentlichen in der App.
+
 ## ⚠⚠ Seit 28.09.2026: NICHTS mehr automatisch
 
 > ✅ **Ausnahme seit 07.12.2026: WELLapps läuft täglich automatisch** (Josef: „danach täglich
