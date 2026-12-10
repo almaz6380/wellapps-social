@@ -10,7 +10,8 @@
 // Informationspflicht nach Art. 13.
 //
 // Gesetzt werden zwei Felder der Seite:
-//   website    bestehende Adressen bleiben, die beiden Links kommen dazu
+//   website    bestehende Adressen bleiben (alte Vercel-Adressen werden
+//              ersetzt), die beiden Links kommen dazu
 //   impressum  das eigene Impressum-Feld der Seite (fuer DE/AT gedacht)
 // Instagram und TikTok haben dafuer keine Schnittstelle — dort von Hand.
 
@@ -32,6 +33,15 @@ if (!['zeigen', 'setzen'].includes(MODUS)) {
   console.error(`Unbekannter Modus „${MODUS}" — erlaubt sind zeigen und setzen.`);
   process.exit(1);
 }
+
+// Alte Vercel-Adressen (vor dem Umzug im Oktober 2026) zeigen einen veralteten
+// Stand; sie werden durch die gepflegte Adresse ersetzt.
+const ERSATZ = {
+  'https://anigosha.vercel.app/get': 'https://anigosha.almaz6380.workers.dev/get',
+  'https://mahjongroyale.vercel.app/links': 'https://mahjong.almaz6380.workers.dev/links',
+  'https://fullrep.vercel.app/get': 'https://fullrep.pages.dev/get',
+  'https://getswaply.vercel.app/': 'https://swaply.almaz6380.workers.dev/get',
+};
 
 const IMPRESSUM_TEXT =
   `Impressum: ${IMPRESSUM}\nDatenschutzhinweise für Social-Media-Profile: ${DATENSCHUTZ}`;
@@ -66,12 +76,13 @@ for (const app of APPS) {
     console.log(`   Impressum: ${(vorher.impressum ?? '(leer)').replace(/\n/g, ' ⏎ ')}`);
 
     const alt = adressen(vorher.website);
-    const neu = [...alt];
+    const neu = [...new Set(alt.map((u) => ERSATZ[u] ?? u))];
     for (const u of [IMPRESSUM, DATENSCHUTZ]) if (!neu.includes(u)) neu.push(u);
-    const websiteNoetig = neu.length !== alt.length;
+    const websiteNoetig = neu.join(' ') !== alt.join(' ');
     const impressumNoetig = (vorher.impressum ?? '').trim() !== IMPRESSUM_TEXT;
 
     if (MODUS === 'zeigen') {
+      if (websiteNoetig) console.log(`   → neue Website: ${neu.join(' ')}`);
       console.log(`   → wuerde setzen: ${[websiteNoetig && 'website', impressumNoetig && 'impressum'].filter(Boolean).join(', ') || 'nichts (schon richtig)'}`);
       continue;
     }
