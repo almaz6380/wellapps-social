@@ -1,0 +1,38 @@
+name: Facebook-Impressum
+
+# Traegt auf den Facebook-Seiten Impressum und Datenschutzhinweise ein
+# (Felder website und impressum). zeigen aendert nichts.
+
+on:
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: 'zeigen = nur lesen · setzen = eintragen'
+        type: choice
+        options: [zeigen, setzen]
+        default: zeigen
+      apps:
+        description: 'alle oder kommagetrennt: anigosha,mahjong,wellbooked,fullrep,swaply,wellapps'
+        type: string
+        default: alle
+
+jobs:
+  impressum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Impressum
+        env:
+          FB_SEITEN_TOKEN_ANIGOSHA: ${{ secrets.FB_SEITEN_TOKEN_ANIGOSHA }}
+          FB_SEITEN_TOKEN_MAHJONG: ${{ secrets.FB_SEITEN_TOKEN_MAHJONG }}
+          FB_SEITEN_TOKEN_WELLBOOKED: ${{ secrets.FB_SEITEN_TOKEN_WELLBOOKED }}
+          FB_SEITEN_TOKEN_FULLREP: ${{ secrets.FB_SEITEN_TOKEN_FULLREP }}
+          FB_SEITEN_TOKEN_SWAPLY: ${{ secrets.FB_SEITEN_TOKEN_SWAPLY }}
+          FB_SEITEN_TOKEN_WELLAPPS: ${{ secrets.FB_SEITEN_TOKEN_WELLAPPS }}
+          MODUS: ${{ inputs.modus }}
+          APPS: ${{ inputs.apps }}
+        run: node tools/social/fb-impressum.mjs
