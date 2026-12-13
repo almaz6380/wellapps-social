@@ -2771,6 +2771,24 @@
       "schluessel": "plattform",
       "inhalt": "seed10475",
       "sprache": "de"
+    },
+    {
+      "app": "wellapps",
+      "datum": "2026-12-13",
+      "winkel": "spiel-reel",
+      "medium": "reel",
+      "schluessel": "spiel",
+      "inhalt": "seed41098",
+      "sprache": "de"
+    },
+    {
+      "app": "wellapps",
+      "datum": "2026-12-13",
+      "winkel": "entwickler",
+      "medium": "bild",
+      "schluessel": "entwickler",
+      "inhalt": "seed66161",
+      "sprache": "de"
     }
   ]
 }
