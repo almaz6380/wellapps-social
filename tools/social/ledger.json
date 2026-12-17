@@ -2825,6 +2825,24 @@
       "schluessel": "spiel",
       "inhalt": "seed31809",
       "sprache": "de"
+    },
+    {
+      "app": "wellapps",
+      "datum": "2026-12-17",
+      "winkel": "spiel-reel",
+      "medium": "reel",
+      "schluessel": "spiel",
+      "inhalt": "seed36246",
+      "sprache": "de"
+    },
+    {
+      "app": "wellapps",
+      "datum": "2026-12-17",
+      "winkel": "kategorien",
+      "medium": "bild",
+      "schluessel": "plattform",
+      "inhalt": "seed46348",
+      "sprache": "de"
     }
   ]
 }
