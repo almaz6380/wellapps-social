@@ -2843,6 +2843,24 @@
       "schluessel": "plattform",
       "inhalt": "seed46348",
       "sprache": "de"
+    },
+    {
+      "app": "wellapps",
+      "datum": "2026-12-18",
+      "winkel": "spiele-schau",
+      "medium": "reel",
+      "schluessel": "plattform",
+      "inhalt": "seed58866",
+      "sprache": "de"
+    },
+    {
+      "app": "wellapps",
+      "datum": "2026-12-18",
+      "winkel": "ohne-download",
+      "medium": "bild",
+      "schluessel": "plattform",
+      "inhalt": "seed79597",
+      "sprache": "de"
     }
   ]
 }
