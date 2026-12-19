@@ -2861,6 +2861,24 @@
       "schluessel": "plattform",
       "inhalt": "seed79597",
       "sprache": "de"
+    },
+    {
+      "app": "wellapps",
+      "datum": "2026-12-19",
+      "winkel": "spiel-clip",
+      "medium": "reel",
+      "schluessel": "spiel",
+      "inhalt": "seed84654",
+      "sprache": "de"
+    },
+    {
+      "app": "wellapps",
+      "datum": "2026-12-19",
+      "winkel": "spiel-des-tages",
+      "medium": "bild",
+      "schluessel": "spiel",
+      "inhalt": "seed86126",
+      "sprache": "de"
     }
   ]
 }
