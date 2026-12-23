@@ -2933,6 +2933,24 @@
       "schluessel": "plattform",
       "inhalt": "seed8868",
       "sprache": "de"
+    },
+    {
+      "app": "wellapps",
+      "datum": "2026-12-23",
+      "winkel": "spiel-clip",
+      "medium": "reel",
+      "schluessel": "spiel",
+      "inhalt": "seed66371",
+      "sprache": "de"
+    },
+    {
+      "app": "wellapps",
+      "datum": "2026-12-23",
+      "winkel": "entwickler",
+      "medium": "bild",
+      "schluessel": "entwickler",
+      "inhalt": "seed27482",
+      "sprache": "de"
     }
   ]
 }
