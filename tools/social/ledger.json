@@ -2951,6 +2951,24 @@
       "schluessel": "entwickler",
       "inhalt": "seed27482",
       "sprache": "de"
+    },
+    {
+      "app": "wellapps",
+      "datum": "2026-12-24",
+      "winkel": "spiel-mix",
+      "medium": "reel",
+      "schluessel": "plattform",
+      "inhalt": "seed55526",
+      "sprache": "de"
+    },
+    {
+      "app": "wellapps",
+      "datum": "2026-12-24",
+      "winkel": "spiel-einblick",
+      "medium": "bild",
+      "schluessel": "spiel",
+      "inhalt": "seed11724",
+      "sprache": "de"
     }
   ]
 }
