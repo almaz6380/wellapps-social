@@ -2987,6 +2987,24 @@
       "schluessel": "spiel",
       "inhalt": "seed37171",
       "sprache": "de"
+    },
+    {
+      "app": "wellapps",
+      "datum": "2026-12-26",
+      "winkel": "spiele-schau",
+      "medium": "reel",
+      "schluessel": "plattform",
+      "inhalt": "seed34723",
+      "sprache": "de"
+    },
+    {
+      "app": "wellapps",
+      "datum": "2026-12-26",
+      "winkel": "handy-pc",
+      "medium": "bild",
+      "schluessel": "spiel",
+      "inhalt": "seed87109",
+      "sprache": "de"
     }
   ]
 }
