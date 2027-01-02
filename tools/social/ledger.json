@@ -3113,6 +3113,24 @@
       "schluessel": "entwickler",
       "inhalt": "seed22533",
       "sprache": "de"
+    },
+    {
+      "app": "wellapps",
+      "datum": "2027-01-02",
+      "winkel": "spiel-reel",
+      "medium": "reel",
+      "schluessel": "spiel",
+      "inhalt": "seed52959",
+      "sprache": "de"
+    },
+    {
+      "app": "wellapps",
+      "datum": "2027-01-02",
+      "winkel": "spiel-des-tages",
+      "medium": "bild",
+      "schluessel": "spiel",
+      "inhalt": "seed6671",
+      "sprache": "de"
     }
   ]
 }
